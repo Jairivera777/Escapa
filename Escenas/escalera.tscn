@@ -1,0 +1,433 @@
+[gd_scene format=3 uid="uid://d0vdivjfd5gux"]
+
+[sub_resource type="GDScript" id="GDScript_dlmig"]
+script/source = "@tool
+extends Node3D
+
+@export_group(\"Acciones del Editor\")
+@export var regenerar_escalera: bool = false:
+	set(value):
+		if value:
+			construir_escalera()
+
+@export_group(\"Dimensiones del Tramo\")
+@export var numero_escalones: int = 8
+@export var ancho_escalon: float = 1.45
+@export var huella_escalon: float = 0.30   # Profundidad de cada paso (Z)
+@export var contrahuella: float = 0.175    # Altura de cada paso (Y)
+@export var incluir_descanso_inferior: bool = true
+@export var incluir_descanso_superior: bool = true
+@export var largo_descansos: float = 0.85
+
+@export_group(\"Muros y Pasamanos\")
+@export var grosor_muro: float = 0.18
+@export var altura_pasamanos: float = 0.88
+@export var largo_postes: float = 0.42
+
+@export_group(\"Colores y Materiales\")
+@export var color_peldano: Color = Color(0.84, 0.82, 0.76)        # Granito claro / beige
+@export var color_antideslizante: Color = Color(0.10, 0.10, 0.11) # Franja negra y guardaescobas
+@export var color_ladrillo: Color = Color(0.54, 0.28, 0.19)       # Ladrillo terracota
+@export var color_remate_verde: Color = Color(0.36, 0.43, 0.31)   # Concreto verde oliva superior
+@export var color_cielo_inferior: Color = Color(0.92, 0.91, 0.88) # Losa blanca inferior
+
+func _ready() -> void:
+	if get_child_count() == 0:
+		construir_escalera()
+
+func construir_escalera() -> void:
+	# 1. Limpiar nodos previos
+	for child in get_children():
+		child.queue_free()
+
+	# 2. Materiales StandardMaterial3D
+	var mat_peldano := _crear_material(color_peldano, 0.65)
+	var mat_negro := _crear_material(color_antideslizante, 0.8)
+	var mat_ladrillo := _crear_material(color_ladrillo, 0.88)
+	var mat_verde := _crear_material(color_remate_verde, 0.72)
+	var mat_blanco := _crear_material(color_cielo_inferior, 0.85)
+
+	# 3. Contenedor principal CSGCombiner3D con colisión
+	var combiner := CSGCombiner3D.new()
+	combiner.name = \"EscaleraEdificioCSG\"
+	combiner.use_collision = true
+	add_child(combiner)
+	_asignar_propietario(combiner)
+
+	var largo_total_z: float = numero_escalones * huella_escalon
+	var altura_total_y: float = numero_escalones * contrahuella
+	var angulo_rad: float = atan2(altura_total_y, largo_total_z)
+	var angulo_deg: float = rad_to_deg(angulo_rad)
+	var largo_inclinado: float = sqrt(largo_total_z * largo_total_z + altura_total_y * altura_total_y)
+	var ancho_total_con_muros: float = ancho_escalon + (grosor_muro * 2.0)
+
+	# 4. Descanso inferior (y = 0) y descanso superior (y = altura_total_y) simétricos
+	if incluir_descanso_inferior:
+		_crear_caja(
+			\"DescansoInferior\",
+			Vector3(ancho_total_con_muros, 0.04, largo_descansos),
+			Vector3(0.0, -0.02, -largo_descansos * 0.5),
+			mat_peldano,
+			combiner
+		)
+
+	if incluir_descanso_superior:
+		_crear_caja(
+			\"DescansoSuperior\",
+			Vector3(ancho_total_con_muros, 0.04, largo_descansos),
+			Vector3(0.0, altura_total_y - 0.02, largo_total_z + (largo_descansos * 0.5)),
+			mat_peldano,
+			combiner
+		)
+
+	# 5. Peldaños y franjas antideslizantes negras
+	for i in range(numero_escalones):
+		var y_sup: float = (i + 1) * contrahuella
+		var z_centro: float = (i + 0.5) * huella_escalon
+		var alt_bloque: float = contrahuella + 0.16
+		_crear_caja(
+			\"Peldano_\" + str(i + 1),
+			Vector3(ancho_escalon, alt_bloque, huella_escalon + 0.01),
+			Vector3(0.0, y_sup - (alt_bloque * 0.5), z_centro),
+			mat_peldano,
+			combiner
+		)
+		_crear_caja(
+			\"Antideslizante_\" + str(i + 1),
+			Vector3(ancho_escalon - 0.08, 0.008, 0.035),
+			Vector3(0.0, y_sup + 0.004, (i * huella_escalon) + 0.045),
+			mat_negro,
+			combiner
+		)
+
+	# 6. Losa inclinada blanca por debajo de la escalera
+	var grosor_losa: float = 0.14
+	var losa_inf := _crear_caja(
+		\"LosaInferiorBlanca\",
+		Vector3(ancho_escalon, grosor_losa, largo_inclinado),
+		Vector3(0.0, (altura_total_y * 0.5) - 0.16, largo_total_z * 0.5),
+		mat_blanco,
+		combiner
+	)
+	losa_inf.rotation_degrees.x = -angulo_deg
+
+	# 7. Antepechos laterales simétricos (Poste inferior + Rampa + Poste superior)
+	var pos_x_muro: float = (ancho_escalon * 0.5) + (grosor_muro * 0.5)
+	var saliente_remate: float = 0.035
+	var grosor_remate: float = 0.045
+
+	for lado in [-1.0, 1.0]:
+		var prefijo: String = \"MuroIzq_\" if lado < 0 else \"MuroDer_\"
+		var x_m: float = pos_x_muro * lado
+
+		# --- A) POSTE INFERIOR DE ARRANQUE (Base en Y = 0) ---
+		var z_poste_inf: float = -largo_postes * 0.5
+		_crear_caja(prefijo + \"PosteInfLadrillo\", Vector3(grosor_muro, altura_pasamanos, largo_postes), Vector3(x_m, altura_pasamanos * 0.5, z_poste_inf), mat_ladrillo, combiner)
+		_crear_caja(prefijo + \"ZocaloInf\", Vector3(grosor_muro + 0.02, 0.09, largo_postes + 0.02), Vector3(x_m, 0.045, z_poste_inf), mat_negro, combiner)
+		_crear_caja(prefijo + \"RematePlanoInf\", Vector3(grosor_muro + saliente_remate, grosor_remate, largo_postes + 0.02), Vector3(x_m, altura_pasamanos + (grosor_remate * 0.5), z_poste_inf), mat_verde, combiner)
+
+		# --- B) POSTE SUPERIOR DE REMATE (Simétrico en Y = altura_total_y) ---
+		var z_poste_sup: float = largo_total_z + (largo_postes * 0.5)
+		_crear_caja(prefijo + \"PosteSupLadrillo\", Vector3(grosor_muro, altura_pasamanos, largo_postes), Vector3(x_m, altura_total_y + (altura_pasamanos * 0.5), z_poste_sup), mat_ladrillo, combiner)
+		_crear_caja(prefijo + \"ZocaloSup\", Vector3(grosor_muro + 0.02, 0.09, largo_postes + 0.02), Vector3(x_m, altura_total_y + 0.045, z_poste_sup), mat_negro, combiner)
+		_crear_caja(prefijo + \"RematePlanoSup\", Vector3(grosor_muro + saliente_remate, grosor_remate, largo_postes + 0.02), Vector3(x_m, altura_total_y + altura_pasamanos + (grosor_remate * 0.5), z_poste_sup), mat_verde, combiner)
+
+		# --- C) MURO INCLINADO INTERMEDIO ---
+		var alt_muro_rampa: float = altura_pasamanos + 0.22
+		var y_rampa: float = (altura_total_y * 0.5) + (altura_pasamanos * 0.5) - 0.11
+		var muro_rampa := _crear_caja(prefijo + \"RampaLadrillo\", Vector3(grosor_muro, alt_muro_rampa, largo_inclinado + 0.02), Vector3(x_m, y_rampa, largo_total_z * 0.5), mat_ladrillo, combiner)
+		muro_rampa.rotation_degrees.x = -angulo_deg
+
+		# Corte horizontal inferior (al ras del suelo Y = 0)
+		var corte_suelo := _crear_caja(prefijo + \"CorteSuelo\", Vector3(grosor_muro + 0.1, 0.6, largo_total_z + 1.0), Vector3(x_m, -0.30, largo_total_z * 0.5), mat_ladrillo, combiner)
+		corte_suelo.operation = CSGShape3D.OPERATION_SUBTRACTION
+
+		# Corte inclinado inferior para que el muro no cuelgue por debajo de la losa blanca
+		var corte_bajo_losa := _crear_caja(
+			prefijo + \"CorteBajoLosa\",
+			Vector3(grosor_muro + 0.1, 0.5, largo_inclinado + 0.4),
+			Vector3(x_m, (altura_total_y * 0.5) - 0.48, largo_total_z * 0.5),
+			mat_ladrillo,
+			combiner
+		)
+		corte_bajo_losa.rotation_degrees.x = -angulo_deg
+		corte_bajo_losa.operation = CSGShape3D.OPERATION_SUBTRACTION
+
+		# Guardaescobas negro diagonal sobre los peldaños (cara interior)
+		var guardaescobas := _crear_caja(
+			prefijo + \"GuardaescobasNegro\",
+			Vector3(0.016, 0.11, largo_inclinado + 0.01),
+			Vector3(x_m - (grosor_muro * 0.5 * lado), (altura_total_y * 0.5) + 0.04, largo_total_z * 0.5),
+			mat_negro,
+			combiner
+		)
+		guardaescobas.rotation_degrees.x = -angulo_deg
+
+		# --- D) REMATE VERDE INCLINADO (Empalma exacto entre poste inferior y superior) ---
+		var remate_rampa := _crear_caja(
+			prefijo + \"RemateInclinado\",
+			Vector3(grosor_muro + saliente_remate, grosor_remate, largo_inclinado + 0.01),
+			Vector3(x_m, (altura_total_y * 0.5) + altura_pasamanos + (grosor_remate * 0.5), largo_total_z * 0.5),
+			mat_verde,
+			combiner
+		)
+		remate_rampa.rotation_degrees.x = -angulo_deg
+
+
+func _crear_caja(nombre: String, tamano: Vector3, pos: Vector3, mat: StandardMaterial3D, padre: Node) -> CSGBox3D:
+	var caja := CSGBox3D.new()
+	caja.name = nombre
+	caja.size = tamano
+	caja.position = pos
+	caja.material = mat
+	padre.add_child(caja)
+	_asignar_propietario(caja)
+	return caja
+
+
+func _crear_material(color: Color, rugosidad: float) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.roughness = rugosidad
+	return mat
+
+
+func _asignar_propietario(nodo: Node) -> void:
+	if Engine.is_editor_hint() and get_tree() != null:
+		nodo.owner = get_tree().edited_scene_root
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pfub2"]
+albedo_color = Color(0.84, 0.82, 0.76, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yivp2"]
+albedo_color = Color(0.1, 0.1, 0.11, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vg30f"]
+albedo_color = Color(0.92, 0.91, 0.88, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0dm3i"]
+albedo_color = Color(0.54, 0.28, 0.19, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_swhq3"]
+albedo_color = Color(0.36, 0.43, 0.31, 1)
+roughness = 0.72
+
+[node name="Escalera" type="Node3D" unique_id=1127391896]
+script = SubResource("GDScript_dlmig")
+
+[node name="EscaleraEdificioCSG" type="CSGCombiner3D" parent="." unique_id=447901361]
+use_collision = true
+
+[node name="DescansoInferior" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=251336706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -0.425)
+size = Vector3(1.81, 0.04, 0.85)
+material = SubResource("StandardMaterial3D_pfub2")
+
+[node name="DescansoSuperior" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1807578753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 2.825)
+size = Vector3(1.81, 0.04, 0.85)
+material = SubResource("StandardMaterial3D_pfub2")
+
+[node name="Peldano_1" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1404291296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, 0.15)
+size = Vector3(1.45, 0.335, 0.31)
+material = SubResource("StandardMaterial3D_pfub2")
+
+[node name="Antideslizante_1" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=559066459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.179, 0.045)
+size = Vector3(1.37, 0.008, 0.035)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="Peldano_2" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1079207916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1825, 0.45)
+size = Vector3(1.45, 0.335, 0.31)
+material = SubResource("StandardMaterial3D_pfub2")
+
+[node name="Antideslizante_2" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=436611860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.354, 0.345)
+size = Vector3(1.37, 0.008, 0.035)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="Peldano_3" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=642467949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3575, 0.75)
+size = Vector3(1.45, 0.335, 0.31)
+material = SubResource("StandardMaterial3D_pfub2")
+
+[node name="Antideslizante_3" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=817987913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.529, 0.645)
+size = Vector3(1.37, 0.008, 0.035)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="Peldano_4" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1206274964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5325, 1.05)
+size = Vector3(1.45, 0.335, 0.31)
+material = SubResource("StandardMaterial3D_pfub2")
+
+[node name="Antideslizante_4" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1664180518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.704, 0.945)
+size = Vector3(1.37, 0.008, 0.035)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="Peldano_5" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=802336041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7075, 1.35)
+size = Vector3(1.45, 0.335, 0.31)
+material = SubResource("StandardMaterial3D_pfub2")
+
+[node name="Antideslizante_5" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1011584428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.879, 1.245)
+size = Vector3(1.37, 0.008, 0.035)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="Peldano_6" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=245845942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8825, 1.65)
+size = Vector3(1.45, 0.335, 0.31)
+material = SubResource("StandardMaterial3D_pfub2")
+
+[node name="Antideslizante_6" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=2027825247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.054, 1.545)
+size = Vector3(1.37, 0.008, 0.035)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="Peldano_7" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=246206206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0575, 1.95)
+size = Vector3(1.45, 0.335, 0.31)
+material = SubResource("StandardMaterial3D_pfub2")
+
+[node name="Antideslizante_7" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=147224581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.229, 1.845)
+size = Vector3(1.37, 0.008, 0.035)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="Peldano_8" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1322155565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2325, 2.25)
+size = Vector3(1.45, 0.335, 0.31)
+material = SubResource("StandardMaterial3D_pfub2")
+
+[node name="Antideslizante_8" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=492459812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.404, 2.145)
+size = Vector3(1.37, 0.008, 0.035)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="LosaInferiorBlanca" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1937529810]
+transform = Transform3D(1, 0, 0, 0, 0.8637789, 0.503871, 0, -0.503871, 0.8637789, 0, 0.54, 1.2)
+size = Vector3(1.45, 0.14, 2.7784889)
+material = SubResource("StandardMaterial3D_vg30f")
+
+[node name="MuroIzq_PosteInfLadrillo" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=470582860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.815, 0.44, -0.21)
+size = Vector3(0.18, 0.88, 0.42)
+material = SubResource("StandardMaterial3D_0dm3i")
+
+[node name="MuroIzq_ZocaloInf" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=2085051434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.815, 0.045, -0.21)
+size = Vector3(0.2, 0.09, 0.44)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="MuroIzq_RematePlanoInf" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=2109472159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.815, 0.9025, -0.21)
+size = Vector3(0.215, 0.045, 0.44)
+material = SubResource("StandardMaterial3D_swhq3")
+
+[node name="MuroIzq_PosteSupLadrillo" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=160976538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.815, 1.84, 2.61)
+size = Vector3(0.18, 0.88, 0.42)
+material = SubResource("StandardMaterial3D_0dm3i")
+
+[node name="MuroIzq_ZocaloSup" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1288200963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.815, 1.445, 2.61)
+size = Vector3(0.2, 0.09, 0.44)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="MuroIzq_RematePlanoSup" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=962290707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.815, 2.3025, 2.61)
+size = Vector3(0.215, 0.045, 0.44)
+material = SubResource("StandardMaterial3D_swhq3")
+
+[node name="MuroIzq_RampaLadrillo" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1712810249]
+transform = Transform3D(1, 0, 0, 0, 0.8637789, 0.503871, 0, -0.503871, 0.8637789, -0.815, 1.0004447, 1.2172407)
+size = Vector3(0.18, 1.0315673, 2.7984889)
+material = SubResource("StandardMaterial3D_0dm3i")
+
+[node name="MuroIzq_CorteSuelo" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=913140183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.815, -0.3, 1.2)
+operation = 2
+size = Vector3(0.28, 0.6, 3.4)
+material = SubResource("StandardMaterial3D_0dm3i")
+
+[node name="MuroIzq_CorteBajoLosa" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=289012039]
+transform = Transform3D(1, 0, 0, 0, 0.8637789, 0.503871, 0, -0.503871, 0.8637789, -0.815, 0.22, 1.2)
+operation = 2
+size = Vector3(0.28, 0.5, 3.1784887)
+material = SubResource("StandardMaterial3D_0dm3i")
+
+[node name="MuroIzq_GuardaescobasNegro" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=837772345]
+transform = Transform3D(1, 0, 0, 0, 0.8637789, 0.503871, 0, -0.503871, 0.8637789, -0.725, 0.74, 1.2)
+size = Vector3(0.016, 0.11, 2.7884889)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="MuroIzq_RemateInclinado" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1892713513]
+transform = Transform3D(1, 0, 0, 0, 0.8637789, 0.503871, 0, -0.503871, 0.8637789, -0.815, 1.6025, 1.2)
+size = Vector3(0.215, 0.045, 2.7884889)
+material = SubResource("StandardMaterial3D_swhq3")
+
+[node name="MuroDer_PosteInfLadrillo" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=189906291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, 0.44, -0.21)
+size = Vector3(0.18, 0.88, 0.42)
+material = SubResource("StandardMaterial3D_0dm3i")
+
+[node name="MuroDer_ZocaloInf" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=649438911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, 0.045, -0.21)
+size = Vector3(0.2, 0.09, 0.44)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="MuroDer_RematePlanoInf" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=524981520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, 0.9025, -0.21)
+size = Vector3(0.215, 0.045, 0.44)
+material = SubResource("StandardMaterial3D_swhq3")
+
+[node name="MuroDer_PosteSupLadrillo" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=702094195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, 1.84, 2.61)
+size = Vector3(0.18, 0.88, 0.42)
+material = SubResource("StandardMaterial3D_0dm3i")
+
+[node name="MuroDer_ZocaloSup" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1771471415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, 1.445, 2.61)
+size = Vector3(0.2, 0.09, 0.44)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="MuroDer_RematePlanoSup" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=2136689267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, 2.3025, 2.61)
+size = Vector3(0.215, 0.045, 0.44)
+material = SubResource("StandardMaterial3D_swhq3")
+
+[node name="MuroDer_RampaLadrillo" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1586896822]
+transform = Transform3D(1, 0, 0, 0, 0.8637789, 0.503871, 0, -0.503871, 0.8637789, 0.815, 1.0062966, 1.213827)
+size = Vector3(0.18, 1.0451171, 2.7984889)
+material = SubResource("StandardMaterial3D_0dm3i")
+
+[node name="MuroDer_CorteSuelo" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=740040967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, -0.3, 1.2)
+operation = 2
+size = Vector3(0.28, 0.6, 3.4)
+material = SubResource("StandardMaterial3D_0dm3i")
+
+[node name="MuroDer_CorteBajoLosa" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1646166275]
+transform = Transform3D(1, 0, 0, 0, 0.8637789, 0.503871, 0, -0.503871, 0.8637789, 0.815, 0.22, 1.2)
+operation = 2
+size = Vector3(0.28, 0.5, 3.1784887)
+material = SubResource("StandardMaterial3D_0dm3i")
+
+[node name="MuroDer_GuardaescobasNegro" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=1170079243]
+transform = Transform3D(1, 0, 0, 0, 0.8637789, 0.503871, 0, -0.503871, 0.8637789, 0.725, 0.74, 1.2)
+size = Vector3(0.016, 0.11, 2.7884889)
+material = SubResource("StandardMaterial3D_yivp2")
+
+[node name="MuroDer_RemateInclinado" type="CSGBox3D" parent="EscaleraEdificioCSG" unique_id=169262118]
+transform = Transform3D(1, 0, 0, 0, 0.8637789, 0.503871, 0, -0.503871, 0.8637789, 0.815, 1.6025, 1.2)
+size = Vector3(0.215, 0.045, 2.7884889)
+material = SubResource("StandardMaterial3D_swhq3")

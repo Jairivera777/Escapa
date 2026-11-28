@@ -1,0 +1,423 @@
+[gd_scene format=3 uid="uid://ba4nmwvec333p"]
+
+[sub_resource type="GDScript" id="GDScript_pbxuy"]
+script/source = "@tool
+extends Node3D
+
+@export_group(\"Acciones del Editor\")
+@export var regenerar_puerta: bool = false:
+	set(value):
+		if value:
+			construir_puerta()
+
+@export_range(-100.0, 100.0, 1.0) var angulo_apertura: float = 0.0:
+	set(value):
+		angulo_apertura = value
+		var pivote := get_node_or_null(\"PivoteHoja\")
+		if pivote:
+			pivote.rotation_degrees.y = angulo_apertura
+
+@export_group(\"Dimensiones de la Puerta\")
+@export var ancho_puerta: float = 1.02
+@export var alto_puerta: float = 2.15
+@export var grosor_vidrio: float = 0.016
+
+@export_group(\"Señalización Lateral\")
+@export var mostrar_senal_mujeres: bool = true
+@export var mostrar_senal_hombres: bool = true
+@export var color_placa_azul: Color = Color(0.04, 0.28, 0.62)
+
+func _ready() -> void:
+	if get_child_count() == 0:
+		construir_puerta()
+
+func construir_puerta() -> void:
+	# 1. Limpiar nodos previos
+	for child in get_children():
+		child.queue_free()
+
+	# 2. Materiales
+	var mat_acero := _crear_material(Color(0.76, 0.78, 0.80), 0.22, 0.88)
+	var mat_dintel := _crear_material(Color(0.32, 0.34, 0.33), 0.55, 0.35)
+	var mat_placa := _crear_material(color_placa_azul, 0.38, 0.05)
+	var mat_blanco := _crear_material(Color(0.96, 0.97, 0.98), 0.75, 0.0)
+
+	# Vidrio claro (franjas superior e inferior)
+	var mat_vidrio_claro := StandardMaterial3D.new()
+	mat_vidrio_claro.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat_vidrio_claro.albedo_color = Color(0.84, 0.94, 0.92, 0.24)
+	mat_vidrio_claro.roughness = 0.08
+	mat_vidrio_claro.metallic = 0.1
+
+	# Vidrio esmerilado / sandblasting (franja central ancha como en la foto)
+	var mat_vidrio_esmerilado := StandardMaterial3D.new()
+	mat_vidrio_esmerilado.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat_vidrio_esmerilado.albedo_color = Color(0.88, 0.91, 0.90, 0.82)
+	mat_vidrio_esmerilado.roughness = 0.65
+
+	# 3. Marco superior fijo (dintel metálico)
+	var marco_csg := CSGCombiner3D.new()
+	marco_csg.name = \"MarcoSuperiorCSG\"
+	marco_csg.use_collision = true
+	add_child(marco_csg)
+	_asignar_propietario(marco_csg)
+
+	_crear_caja(\"DintelSuperior\", Vector3(ancho_puerta + 0.04, 0.08, 0.14), Vector3(0.0, alto_puerta + 0.04, 0.0), mat_dintel, marco_csg)
+
+	# 4. Pivote de giro en el borde derecho (bisagra hidráulica de piso/techo)
+	var pivote := Node3D.new()
+	pivote.name = \"PivoteHoja\"
+	pivote.position = Vector3(ancho_puerta * 0.5, 0.0, 0.0)
+	pivote.rotation_degrees.y = angulo_apertura
+	add_child(pivote)
+	_asignar_propietario(pivote)
+
+	var hoja_csg := CSGCombiner3D.new()
+	hoja_csg.name = \"HojaVidrioCSG\"
+	hoja_csg.use_collision = true
+	pivote.add_child(hoja_csg)
+	_asignar_propietario(hoja_csg)
+
+	var x_hoja: float = -ancho_puerta * 0.5
+	var alt_franja_inf: float = 0.22
+	var alt_franja_sup: float = 0.34
+	var alt_esmerilado: float = alto_puerta - alt_franja_inf - alt_franja_sup
+
+	# Vidrio claro inferior
+	_crear_caja(\"VidrioClaroInf\", Vector3(ancho_puerta, alt_franja_inf, grosor_vidrio), Vector3(x_hoja, alt_franja_inf * 0.5, 0.0), mat_vidrio_claro, hoja_csg)
+	# Vidrio esmerilado central
+	_crear_caja(\"VidrioEsmerilado\", Vector3(ancho_puerta, alt_esmerilado, grosor_vidrio), Vector3(x_hoja, alt_franja_inf + alt_esmerilado * 0.5, 0.0), mat_vidrio_esmerilado, hoja_csg)
+	# Vidrio claro superior
+	_crear_caja(\"VidrioClaroSup\", Vector3(ancho_puerta, alt_franja_sup, grosor_vidrio), Vector3(x_hoja, alto_puerta - alt_franja_sup * 0.5, 0.0), mat_vidrio_claro, hoja_csg)
+
+	# Herrajes metálicos en las esquinas derecha superior e inferior (pivotes)
+	_crear_caja(\"HerrajeInf\", Vector3(0.16, 0.055, 0.032), Vector3(-0.08, 0.03, 0.0), mat_acero, hoja_csg)
+	_crear_caja(\"HerrajeSup\", Vector3(0.16, 0.055, 0.032), Vector3(-0.08, alto_puerta - 0.03, 0.0), mat_acero, hoja_csg)
+
+	# 5. Manija tubular vertical de acero inoxidable (lado izquierdo, ambos lados de la hoja)
+	var x_manija: float = -ancho_puerta + 0.11
+	var y_manija: float = 0.98
+	var largo_manija: float = 0.44
+
+	for lado_z in [-1.0, 1.0]:
+		var sep_z: float = (grosor_vidrio * 0.5 + 0.045) * lado_z
+		var barra := CSGCylinder3D.new()
+		barra.name = \"ManijaVertical_\" + (\"Front\" if lado_z > 0 else \"Back\")
+		barra.radius = 0.014
+		barra.height = largo_manija
+		barra.sides = 12
+		barra.position = Vector3(x_manija, y_manija, sep_z)
+		barra.material = mat_acero
+		hoja_csg.add_child(barra)
+		_asignar_propietario(barra)
+
+		# Soportes horizontales de la manija hacia el vidrio
+		for offset_y in [-0.13, 0.13]:
+			var soporte := CSGCylinder3D.new()
+			soporte.name = \"SoporteManija\"
+			soporte.radius = 0.010
+			soporte.height = 0.05
+			soporte.sides = 10
+			soporte.rotation_degrees.x = 90.0
+			soporte.position = Vector3(x_manija, y_manija + offset_y, (grosor_vidrio * 0.5 + 0.022) * lado_z)
+			soporte.material = mat_acero
+			hoja_csg.add_child(soporte)
+			_asignar_propietario(soporte)
+
+	# 6. Señalización azul en la pared izquierda (Mujeres arriba, Hombres abajo)
+	var senales_csg := CSGCombiner3D.new()
+	senales_csg.name = \"SenalesBanoCSG\"
+	senales_csg.use_collision = false
+	add_child(senales_csg)
+	_asignar_propietario(senales_csg)
+
+	var tam_placa: float = 0.26
+	var x_senal: float = -(ancho_puerta * 0.5) - (tam_placa * 0.5) - 0.08
+	var z_senal: float = 0.06 # Sobresale ligeramente para apoyarse sobre el muro frontal
+
+	if mostrar_senal_mujeres:
+		_construir_placa_genero(\"SenalMujeres\", Vector3(x_senal, 1.82, z_senal), tam_placa, true, mat_placa, mat_blanco, senales_csg)
+
+	if mostrar_senal_hombres:
+		var y_hombres: float = 1.48 if mostrar_senal_mujeres else 1.82
+		_construir_placa_genero(\"SenalHombres\", Vector3(x_senal, y_hombres, z_senal), tam_placa, false, mat_placa, mat_blanco, senales_csg)
+
+
+func _construir_placa_genero(nombre: String, pos: Vector3, lado: float, es_mujer: bool, mat_fondo: StandardMaterial3D, mat_icono: StandardMaterial3D, padre: Node) -> void:
+	# Placa base azul
+	_crear_caja(nombre + \"_Placa\", Vector3(lado, lado, 0.012), pos, mat_fondo, padre)
+
+	var z_fig: float = pos.z + 0.008
+
+	# Cabeza (esfera/cilindro plano)
+	var cabeza := CSGCylinder3D.new()
+	cabeza.name = nombre + \"_Cabeza\"
+	cabeza.radius = 0.018
+	cabeza.height = 0.006
+	cabeza.sides = 14
+	cabeza.rotation_degrees.x = 90.0
+	cabeza.position = Vector3(pos.x, pos.y + 0.072, z_fig)
+	cabeza.material = mat_icono
+	padre.add_child(cabeza)
+	_asignar_propietario(cabeza)
+
+	# Torso / Vestido
+	if es_mujer:
+		# Vestido trapezoidal (cilindro cónico de 4 lados o caja + falda)
+		var vestido := CSGCylinder3D.new()
+		vestido.name = nombre + \"_Vestido\"
+		vestido.cone = true
+		vestido.radius = 0.044
+		vestido.height = 0.095
+		vestido.sides = 4
+		vestido.rotation_degrees.y = 45.0
+		vestido.position = Vector3(pos.x, pos.y + 0.005, z_fig)
+		vestido.material = mat_icono
+		padre.add_child(vestido)
+		_asignar_propietario(vestido)
+	else:
+		# Torso rectangular para hombre
+		_crear_caja(nombre + \"_Torso\", Vector3(0.052, 0.078, 0.006), Vector3(pos.x, pos.y + 0.012, z_fig), mat_icono, padre)
+
+	# Brazos laterales
+	var sep_brazos: float = 0.036 if es_mujer else 0.038
+	for b in [-1.0, 1.0]:
+		var brazo := _crear_caja(nombre + \"_Brazo\", Vector3(0.012, 0.068, 0.006), Vector3(pos.x + sep_brazos * b, pos.y + 0.015, z_fig), mat_icono, padre)
+		brazo.rotation_degrees.z = -10.0 * b if es_mujer else -4.0 * b
+
+	# Piernas
+	var alt_pierna: float = 0.052 if es_mujer else 0.072
+	var y_pierna: float = pos.y - 0.062 if es_mujer else pos.y - 0.058
+	for p in [-1.0, 1.0]:
+		_crear_caja(nombre + \"_Pierna\", Vector3(0.014, alt_pierna, 0.006), Vector3(pos.x + 0.014 * p, y_pierna, z_fig), mat_icono, padre)
+
+	# Línea decorativa inferior (simulando el texto institucional de la placa)
+	_crear_caja(nombre + \"_TextoInf\", Vector3(lado * 0.72, 0.006, 0.005), Vector3(pos.x, pos.y - lado * 0.38, z_fig), mat_icono, padre)
+
+
+func _crear_caja(nombre: String, tamano: Vector3, pos: Vector3, mat: StandardMaterial3D, padre: Node) -> CSGBox3D:
+	var caja := CSGBox3D.new()
+	caja.name = nombre
+	caja.size = tamano
+	caja.position = pos
+	caja.material = mat
+	padre.add_child(caja)
+	_asignar_propietario(caja)
+	return caja
+
+
+func _crear_material(color: Color, rugosidad: float, metalico: float) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.roughness = rugosidad
+	mat.metallic = metalico
+	return mat
+
+
+func _asignar_propietario(nodo: Node) -> void:
+	if Engine.is_editor_hint() and get_tree() != null:
+		nodo.owner = get_tree().edited_scene_root
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xvga"]
+albedo_color = Color(0.32, 0.34, 0.33, 1)
+metallic = 0.35
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5fwxo"]
+transparency = 1
+albedo_color = Color(0.84, 0.94, 0.92, 0.24)
+metallic = 0.1
+roughness = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1r6o2"]
+transparency = 1
+albedo_color = Color(0.88, 0.91, 0.9, 0.82)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_th8p8"]
+albedo_color = Color(0.76, 0.78, 0.8, 1)
+metallic = 0.88
+roughness = 0.22
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57l0q"]
+albedo_color = Color(0.04, 0.28, 0.62, 1)
+metallic = 0.05
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbdb7"]
+albedo_color = Color(0.96, 0.97, 0.98, 1)
+roughness = 0.75
+
+[node name="Puerta_bano" type="Node3D" unique_id=1206776578]
+script = SubResource("GDScript_pbxuy")
+
+[node name="MarcoSuperiorCSG" type="CSGCombiner3D" parent="." unique_id=298947557]
+use_collision = true
+
+[node name="DintelSuperior" type="CSGBox3D" parent="MarcoSuperiorCSG" unique_id=2001993477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.19, 0)
+size = Vector3(1.06, 0.08, 0.14)
+material = SubResource("StandardMaterial3D_7xvga")
+
+[node name="PivoteHoja" type="Node3D" parent="." unique_id=652814043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51, 0, 0)
+
+[node name="HojaVidrioCSG" type="CSGCombiner3D" parent="PivoteHoja" unique_id=266513715]
+use_collision = true
+
+[node name="VidrioClaroInf" type="CSGBox3D" parent="PivoteHoja/HojaVidrioCSG" unique_id=960527513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51, 0.11, 0)
+size = Vector3(1.02, 0.22, 0.016)
+material = SubResource("StandardMaterial3D_5fwxo")
+
+[node name="VidrioEsmerilado" type="CSGBox3D" parent="PivoteHoja/HojaVidrioCSG" unique_id=673123731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51, 1.015, 0)
+size = Vector3(1.02, 1.59, 0.016)
+material = SubResource("StandardMaterial3D_1r6o2")
+
+[node name="VidrioClaroSup" type="CSGBox3D" parent="PivoteHoja/HojaVidrioCSG" unique_id=1758716887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51, 1.98, 0)
+size = Vector3(1.02, 0.34, 0.016)
+material = SubResource("StandardMaterial3D_5fwxo")
+
+[node name="HerrajeInf" type="CSGBox3D" parent="PivoteHoja/HojaVidrioCSG" unique_id=651982597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.03, 0)
+size = Vector3(0.16, 0.055, 0.032)
+material = SubResource("StandardMaterial3D_th8p8")
+
+[node name="HerrajeSup" type="CSGBox3D" parent="PivoteHoja/HojaVidrioCSG" unique_id=531963167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 2.12, 0)
+size = Vector3(0.16, 0.055, 0.032)
+material = SubResource("StandardMaterial3D_th8p8")
+
+[node name="ManijaVertical_Back" type="CSGCylinder3D" parent="PivoteHoja/HojaVidrioCSG" unique_id=1220660201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.91, 0.98, -0.053)
+radius = 0.014
+height = 0.44
+sides = 12
+material = SubResource("StandardMaterial3D_th8p8")
+
+[node name="SoporteManija" type="CSGCylinder3D" parent="PivoteHoja/HojaVidrioCSG" unique_id=2021229383]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.91, 0.85, -0.03)
+radius = 0.01
+height = 0.05
+sides = 10
+material = SubResource("StandardMaterial3D_th8p8")
+
+[node name="@CSGCylinder3D@277011" type="CSGCylinder3D" parent="PivoteHoja/HojaVidrioCSG" unique_id=342625341]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.91, 1.11, -0.03)
+radius = 0.01
+height = 0.05
+sides = 10
+material = SubResource("StandardMaterial3D_th8p8")
+
+[node name="ManijaVertical_Front" type="CSGCylinder3D" parent="PivoteHoja/HojaVidrioCSG" unique_id=194264206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.91, 0.98, 0.053)
+radius = 0.014
+height = 0.44
+sides = 12
+material = SubResource("StandardMaterial3D_th8p8")
+
+[node name="@CSGCylinder3D@277012" type="CSGCylinder3D" parent="PivoteHoja/HojaVidrioCSG" unique_id=414602888]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.91, 0.85, 0.03)
+radius = 0.01
+height = 0.05
+sides = 10
+material = SubResource("StandardMaterial3D_th8p8")
+
+[node name="@CSGCylinder3D@277013" type="CSGCylinder3D" parent="PivoteHoja/HojaVidrioCSG" unique_id=849067820]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.91, 1.11, 0.03)
+radius = 0.01
+height = 0.05
+sides = 10
+material = SubResource("StandardMaterial3D_th8p8")
+
+[node name="SenalesBanoCSG" type="CSGCombiner3D" parent="." unique_id=864081053]
+
+[node name="SenalMujeres_Placa" type="CSGBox3D" parent="SenalesBanoCSG" unique_id=402465229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 1.82, 0.06)
+size = Vector3(0.26, 0.26, 0.012)
+material = SubResource("StandardMaterial3D_57l0q")
+
+[node name="SenalMujeres_Cabeza" type="CSGCylinder3D" parent="SenalesBanoCSG" unique_id=926816130]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.72, 1.8920001, 0.067999996)
+radius = 0.018
+height = 0.006
+sides = 14
+material = SubResource("StandardMaterial3D_hbdb7")
+
+[node name="SenalMujeres_Vestido" type="CSGCylinder3D" parent="SenalesBanoCSG" unique_id=1906595599]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -0.72, 1.825, 0.067999996)
+radius = 0.044
+height = 0.095
+sides = 4
+cone = true
+material = SubResource("StandardMaterial3D_hbdb7")
+
+[node name="SenalMujeres_Brazo" type="CSGBox3D" parent="SenalesBanoCSG" unique_id=1461061092]
+transform = Transform3D(0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0, 0, 1, -0.75600004, 1.835, 0.067999996)
+size = Vector3(0.012, 0.068, 0.006)
+material = SubResource("StandardMaterial3D_hbdb7")
+
+[node name="@CSGBox3D@277014" type="CSGBox3D" parent="SenalesBanoCSG" unique_id=753429082]
+transform = Transform3D(0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0, 0, 1, -0.684, 1.835, 0.067999996)
+size = Vector3(0.012, 0.068, 0.006)
+material = SubResource("StandardMaterial3D_hbdb7")
+
+[node name="SenalMujeres_Pierna" type="CSGBox3D" parent="SenalesBanoCSG" unique_id=1989137257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.734, 1.758, 0.067999996)
+size = Vector3(0.014, 0.052, 0.006)
+material = SubResource("StandardMaterial3D_hbdb7")
+
+[node name="@CSGBox3D@277015" type="CSGBox3D" parent="SenalesBanoCSG" unique_id=1809181449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70600003, 1.758, 0.067999996)
+size = Vector3(0.014, 0.052, 0.006)
+material = SubResource("StandardMaterial3D_hbdb7")
+
+[node name="SenalMujeres_TextoInf" type="CSGBox3D" parent="SenalesBanoCSG" unique_id=710309074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 1.7212001, 0.067999996)
+size = Vector3(0.1872, 0.006, 0.005)
+material = SubResource("StandardMaterial3D_hbdb7")
+
+[node name="SenalHombres_Placa" type="CSGBox3D" parent="SenalesBanoCSG" unique_id=1675729675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 1.48, 0.06)
+size = Vector3(0.26, 0.26, 0.012)
+material = SubResource("StandardMaterial3D_57l0q")
+
+[node name="SenalHombres_Cabeza" type="CSGCylinder3D" parent="SenalesBanoCSG" unique_id=1770524843]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.72, 1.552, 0.067999996)
+radius = 0.018
+height = 0.006
+sides = 14
+material = SubResource("StandardMaterial3D_hbdb7")
+
+[node name="SenalHombres_Torso" type="CSGBox3D" parent="SenalesBanoCSG" unique_id=456320079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 1.492, 0.067999996)
+size = Vector3(0.052, 0.078, 0.006)
+material = SubResource("StandardMaterial3D_hbdb7")
+
+[node name="SenalHombres_Brazo" type="CSGBox3D" parent="SenalesBanoCSG" unique_id=2143125007]
+transform = Transform3D(0.9975641, -0.06975647, 0, 0.06975647, 0.9975641, 0, 0, 0, 1, -0.758, 1.495, 0.067999996)
+size = Vector3(0.012, 0.068, 0.006)
+material = SubResource("StandardMaterial3D_hbdb7")
+
+[node name="@CSGBox3D@277016" type="CSGBox3D" parent="SenalesBanoCSG" unique_id=825926536]
+transform = Transform3D(0.9975641, 0.06975647, 0, -0.06975647, 0.9975641, 0, 0, 0, 1, -0.68200004, 1.495, 0.067999996)
+size = Vector3(0.012, 0.068, 0.006)
+material = SubResource("StandardMaterial3D_hbdb7")
+
+[node name="SenalHombres_Pierna" type="CSGBox3D" parent="SenalesBanoCSG" unique_id=287784358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.734, 1.422, 0.067999996)
+size = Vector3(0.014, 0.072, 0.006)
+material = SubResource("StandardMaterial3D_hbdb7")
+
+[node name="@CSGBox3D@277017" type="CSGBox3D" parent="SenalesBanoCSG" unique_id=1637143596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70600003, 1.422, 0.067999996)
+size = Vector3(0.014, 0.072, 0.006)
+material = SubResource("StandardMaterial3D_hbdb7")
+
+[node name="SenalHombres_TextoInf" type="CSGBox3D" parent="SenalesBanoCSG" unique_id=1528703368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 1.3812001, 0.067999996)
+size = Vector3(0.1872, 0.006, 0.005)
+material = SubResource("StandardMaterial3D_hbdb7")

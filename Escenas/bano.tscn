@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bytwj3g7gjabk"]
+
+[ext_resource type="Script" uid="uid://jnih821xwbkm" path="res://bano.gd" id="1_ts4sf"]
+
+[node name="Bano" type="Node3D" unique_id=1074628445]
+script = ExtResource("1_ts4sf")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c0j8y30i8js27"]
+
+[ext_resource type="Script" uid="uid://dy5xlhkf42ka" path="res://Escenas/banco_madera.gd" id="1_grea8"]
+
+[node name="Node3D" type="CSGCombiner3D" unique_id=1198749817]
+script = ExtResource("1_grea8")

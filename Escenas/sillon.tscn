@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://corq1godtpoxf"]
+
+[ext_resource type="Script" uid="uid://digxs7jflx2ue" path="res://sillon.gd" id="1_vqmn0"]
+
+[node name="Sillon" type="Node3D" unique_id=1043926431]
+transform = Transform3D(4.7535515, 0, 0, 0, 3.2505414, 0, 0, 0, 1, 0.06341113, 0.0049196854, 0.015798055)
+script = ExtResource("1_vqmn0")
+color_estructura = Color(0.45457178, 0.21141544, 0.55295324, 1)

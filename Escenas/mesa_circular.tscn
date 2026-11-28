@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bb7vr85ur3f8i"]
+
+[ext_resource type="Script" uid="uid://dxaqk2b2r706" path="res://Escenas/mesa_circular.gd" id="1_ebstc"]
+
+[node name="MesaCircular" type="Node3D" unique_id=706184112]
+script = ExtResource("1_ebstc")

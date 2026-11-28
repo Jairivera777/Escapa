@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c6l1irgnwh1r3"]
+
+[ext_resource type="Script" uid="uid://dke704v0sofb1" path="res://punto_ecologico.gd" id="1_gagkf"]
+
+[node name="PuntoEcologico" type="Node3D" unique_id=1115605373]
+script = ExtResource("1_gagkf")

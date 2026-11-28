@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://01pj8lmpeu6u"]
+
+[ext_resource type="Script" uid="uid://cna554kdavd20" path="res://maquina_expendedora.gd" id="1_vlro8"]
+
+[node name="MaquinaExpendedora" type="Node3D" unique_id=63791839]
+script = ExtResource("1_vlro8")
