@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d3lc0mtj2r4kj"]
+
+[ext_resource type="Script" uid="uid://maa1jtt08j5j" path="res://pared_red.gd" id="1_8k3aj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8k3aj"]
+albedo_color = Color(0.55, 0.42, 0.26, 1)
+roughness = 0.85
+
+[node name="ParedRed" type="Node3D" unique_id=2057954929]
+script = ExtResource("1_8k3aj")
+
+[node name="EsquinaCurvaCSG" type="CSGCombiner3D" parent="." unique_id=833051418]
+use_collision = true
+
+[node name="CilindroExterior" type="CSGCylinder3D" parent="EsquinaCurvaCSG" unique_id=1468387719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+radius = 1.5390625
+height = 3.2
+sides = 36
+material = SubResource("StandardMaterial3D_8k3aj")
+
+[node name="HuecoInterior" type="CSGCylinder3D" parent="EsquinaCurvaCSG" unique_id=2129853211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+operation = 2
+radius = 1.25
+height = 3.3
+sides = 36
+
+[node name="Corte1" type="CSGBox3D" parent="EsquinaCurvaCSG" unique_id=222162222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 1.6, 0)
+operation = 2
+size = Vector3(3.3, 3.4, 3.3)
+
+[node name="Corte2" type="CSGBox3D" parent="EsquinaCurvaCSG" unique_id=434686330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -1.65)
+operation = 2
+size = Vector3(3.3, 3.4, 3.3)

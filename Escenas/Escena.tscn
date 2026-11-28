@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bcmtteirf5em7"]
+
+[ext_resource type="PackedScene" uid="uid://3w76sehb57ej" path="res://Nodos/Piso/Pisos/piso.tscn" id="1_viq8f"]
+[ext_resource type="PackedScene" uid="uid://cr2ersq7g6q6f" path="res://Nodos/Personaje/player.tscn" id="2_g8s6d"]
+[ext_resource type="PackedScene" uid="uid://bvhqwb4r2l742" path="res://Nodos/Piso/Puerta/Puerta1.tscn" id="3_g8s6d"]
+[ext_resource type="PackedScene" uid="uid://cnqh4mkfds4fx" path="res://Escenas/pausa.tscn" id="4_bsl8t"]
+[ext_resource type="PackedScene" uid="uid://bgxu0i53h6yf6" path="res://Nodos/Objetos/llave.tscn" id="5_wdhlr"]
+[ext_resource type="PackedScene" uid="uid://bfertow0smnjv" path="res://Nodos/Piso/Puerta/puerta_bloqueada_gris.tscn" id="6_t88vv"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rg50c"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_pd1lo"]
+sky_material = SubResource("ProceduralSkyMaterial_rg50c")
+
+[sub_resource type="Environment" id="Environment_0esvj"]
+background_mode = 2
+sky = SubResource("Sky_pd1lo")
+glow_enabled = true
+
+[node name="Node3D" type="Node3D" unique_id=1526061207]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=508304383]
+environment = SubResource("Environment_0esvj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=502206112]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, -0.48401976, 6.82388, 1.3935397)
+shadow_enabled = true
+
+[node name="StaticBody3D" parent="." unique_id=584864912 instance=ExtResource("1_viq8f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1407087, -0.2986207, -3.1051137)
+
+[node name="Player" parent="." unique_id=298329746 instance=ExtResource("2_g8s6d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.80367947, 0.2747291, -3.283967)
+
+[node name="StaticBody3D2" parent="." unique_id=1690585863 instance=ExtResource("3_g8s6d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26369905, 1.0361215, -1.0105908)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1824385908]
+
+[node name="Pausa" parent="CanvasLayer" unique_id=1425336794 instance=ExtResource("4_bsl8t")]
+
+[node name="llave" parent="." unique_id=1136991738 instance=ExtResource("5_wdhlr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8724527, 0.23796073, -5.0027885)
+
+[node name="PuertaBloqueadaGris" parent="." unique_id=783614712 instance=ExtResource("6_t88vv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7886586, 0.9870236, -1.4722261)

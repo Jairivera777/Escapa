@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dnvnvgrwyx4od"]
+
+[ext_resource type="Script" uid="uid://b4qs3ehrb1puu" path="res://caneca_pedal.gd" id="1_m7ncc"]
+
+[node name="CanecaPedal" type="Node3D" unique_id=1878777247]
+script = ExtResource("1_m7ncc")
