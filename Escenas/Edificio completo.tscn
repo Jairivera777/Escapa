@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://8g8jbpyx6y2a"]
 
 [ext_resource type="PackedScene" uid="uid://dy1xc0e5aepvg" path="res://Escenas/piso_1.tscn" id="1_okxg4"]
+[ext_resource type="PackedScene" uid="uid://dovcfiy78aabt" path="res://Escenas/piso_2.tscn" id="2_cpkyo"]
 
 [node name="EdificioCompleto" type="Node3D" unique_id=1566708452]
 
 [node name="Piso 1" parent="." unique_id=996878730 instance=ExtResource("1_okxg4")]
+
+[node name="Piso2" parent="." unique_id=1262392557 instance=ExtResource("2_cpkyo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.623921, 1.6102672, 30.982464)
