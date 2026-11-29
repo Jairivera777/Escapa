@@ -3,6 +3,8 @@ extends StaticBody3D
 @export var estaBloqueada : bool = false
 @export var idLlave : String = "llave"
 @export var consumirLlave : bool = true
+@export var markers_de_esta_zona: Array[Marker3D] = []
+var zona_desbloqueada: bool = false
 
 @export_category("Animaciones Rápidas")
 @export var abrir : String = "Abrir"
@@ -18,9 +20,9 @@ extends StaticBody3D
 
 @export_category("Niveles de Ruido (1 al 100)")
 @export_range(1, 100) var ruido_abrir : int = 85
-@export_range(1, 100) var ruido_abrirlento : int = 20
+@export_range(1, 100) var ruido_abrirlento : int = 0
 @export_range(1, 100) var ruido_cerrar : int = 80
-@export_range(1, 100) var ruido_cerrarlento : int = 20
+@export_range(1, 100) var ruido_cerrarlento : int = 0
 @export_range(1, 100) var ruido0 : int = 0
 @export_category("Sonidos")
 @export var sonido_abrir : AudioStream
@@ -92,11 +94,20 @@ func ejecutarAccion(animacion: String, audio: AudioStream, ruido: int) -> void:
 		animacionEnCurso = false
 	emitir_alerta_ruido(ruido)
 func emitir_alerta_ruido(nivel : int) -> void:
-	pass
+	if nivel <= 0:
+		return
+	var descripcion = "Puerta abierta con fuerza" if nivel >= 50 else "Puerta abierta sigilosamente"
+	get_tree().call_group("perseguidor", "register_stimulus", global_position, nivel, descripcion)
 
 func _al_terminar_animacion(anim_name : String) -> void:
 	if anim_name in [abrir, abrirlento, cerrar, cerrarLento]:
-		estaAbierta = !estaAbierta 
+		estaAbierta = !estaAbierta
+		
+		# Si acaba de abrirse por primera vez, agrega los markers de esta habitación a la CircularQueue
+		if estaAbierta and not zona_desbloqueada and not markers_de_esta_zona.is_empty():
+			zona_desbloqueada = true
+			get_tree().call_group("perseguidor", "desbloquear_nuevos_waypoints", markers_de_esta_zona)
+			
 	animacionEnCurso = false
 func tieneLlaveCorrecta(item) -> bool:
 	if item == null:
