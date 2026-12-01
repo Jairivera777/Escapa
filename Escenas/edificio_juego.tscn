@@ -102,7 +102,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.204056, 0.4900123, 26.780
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.204056, 0.4900123, 31.117912)
 
 [node name="Marker3D4" type="Marker3D" parent="Puntos Patrulla" unique_id=317896133]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.204056, 0.4900123, 44.078827)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.204056, 0.38504505, 44.078827)
 
 [node name="Marker3D5" type="Marker3D" parent="Puntos Patrulla" unique_id=1878821223]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.204056, 0.4900123, 56.399162)

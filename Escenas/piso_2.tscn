@@ -666,7 +666,7 @@ transform = Transform3D(-1.9099927e-07, -0.2227165, -0.31341213, 0, 0.61190856, 
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 0.749, 0, 1, 0, 1.1924881e-08, 12.853789, -0.15760148, 15.769333)
 
 [node name="Escalera2" parent="Escaleras" unique_id=1162112529 instance=ExtResource("3_3j7n5")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 0.749, 0, -1, 0, -4.371139e-08, 10.733068, -1.702533, 14.712212)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 0.749, 0, -1, 0, -4.371139e-08, 12.334394, -1.702533, 9.839598)
 
 [node name="Sillones" type="Node3D" parent="." unique_id=953725165]
 
