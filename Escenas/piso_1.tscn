@@ -39,10 +39,10 @@ size = Vector3(94.51198, 2.5194702, 0.38671875)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43621194, 0, -3.1673012)
 
 [node name="Pasillo Central2" parent="." unique_id=447548017 instance=ExtResource("3_h4n7x")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3988066, 0, 22.1346)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3988066, 0, 21.652231)
 
 [node name="Pasillo izq2" parent="." unique_id=1582321188 instance=ExtResource("3_hr374")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008112907, -0.016319275, 29.895868)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008112907, -0.016319275, 29.37449)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1583421042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.403948, -0.004760742, 8.874525)
