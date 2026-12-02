@@ -23,7 +23,6 @@ size = Vector3(0.17034912, 1.5790405, 1)
 
 [sub_resource type="Animation" id="Animation_na4wp"]
 resource_name = "Abrir"
-length = 2.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -46,7 +45,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.367935, 0, -0.37619382)]
+"values": [Vector3(0, 0, 0), Vector3(-0.44292498, 0, -0.4588765)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -58,7 +57,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.003326416, -0.019134521, 0), Vector3(-0.33838266, 0.00091171265, -0.37748265)]
+"values": [Vector3(-0.003326416, -0.019134521, 0), Vector3(-0.44227302, -0.019134521, -0.458462)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -88,6 +87,33 @@ tracks/4/keys = {
 }
 tracks/4/use_blend = true
 
+[sub_resource type="Animation" id="Animation_g0fu2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.367935, 0, -0.37619382)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("CollisionShape3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.44227302, -0.019134521, -0.458462)]
+}
+
 [sub_resource type="Animation" id="Animation_uvmhh"]
 resource_name = "abrirlento"
 length = 2.0
@@ -113,7 +139,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.367935, 0, -0.37619382)]
+"values": [Vector3(0, 0, 0), Vector3(-0.4200633, 0, -0.44127136)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -125,7 +151,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.003326416, -0.019134521, 0), Vector3(-0.33838266, 0.00091171265, -0.37748265)]
+"values": [Vector3(-0.003326416, -0.019134521, 0), Vector3(-0.42820257, 0.00091171265, -0.424114)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -295,6 +321,7 @@ tracks/4/use_blend = true
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_efe1s"]
 _data = {
 &"Abrir": SubResource("Animation_na4wp"),
+&"RESET": SubResource("Animation_g0fu2"),
 &"abrirlento": SubResource("Animation_uvmhh"),
 &"cerrar": SubResource("Animation_efe1s"),
 &"cerrarlento": SubResource("Animation_vn73p")
