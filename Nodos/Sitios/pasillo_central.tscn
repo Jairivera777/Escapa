@@ -13,14 +13,17 @@ albedo_color = Color(0.6, 0.45882353, 0.25882354, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_jo26l"]
 size = Vector3(0.13269043, 2.4603882, 2.4246826)
 
-[sub_resource type="BoxMesh" id="BoxMesh_thrac"]
-size = Vector3(0.13269043, 2.4603882, 5.331169)
+[sub_resource type="BoxMesh" id="BoxMesh_lec22"]
+size = Vector3(0.13269043, 2.4603882, 3.9629478)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jo26l"]
 size = Vector3(0.19726563, 2.4074707, 2.22937)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cy8d4"]
-size = Vector3(0.19726563, 2.4074707, 5.352371)
+size = Vector3(0.19726563, 2.4074707, 4.077675)
+
+[sub_resource type="BoxMesh" id="BoxMesh_thrac"]
+size = Vector3(0.13269043, 2.4603882, 5.3984947)
 
 [sub_resource type="BoxMesh" id="BoxMesh_cy8d4"]
 size = Vector3(0.13269043, 1.4440613, 1.8761272)
@@ -97,25 +100,25 @@ transform = Transform3D(0.8186655, 0, 0, 0, 1, 0, 0, 0, 0.09556866, -10.9219265,
 [node name="Pared Baño" type="StaticBody3D" parent="." unique_id=1149208896]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pared Baño" unique_id=984993709]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.87439, 1.3494661, -1.6359196)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.860374, 1.3494661, -1.6359196)
 material_override = SubResource("StandardMaterial3D_uhuhp")
 mesh = SubResource("BoxMesh_jo26l")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Pared Baño" unique_id=1087713966]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.142578, 1.3494661, -0.5308056)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.826689, 1.3494661, -0.5308056)
 material_override = SubResource("StandardMaterial3D_uhuhp")
-mesh = SubResource("BoxMesh_thrac")
+mesh = SubResource("BoxMesh_lec22")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pared Baño" unique_id=838115127]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.875728, 1.3876023, -1.751404)
 shape = SubResource("BoxShape3D_jo26l")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Pared Baño" unique_id=659179292]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.145785, 1.3876023, -0.44408387)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.7831335, 1.3876023, -0.44408384)
 shape = SubResource("BoxShape3D_cy8d4")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Pared Baño" unique_id=861657703]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.095465, 1.3494661, -2.8479023)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.1291275, 1.3494661, -2.8479023)
 material_override = SubResource("StandardMaterial3D_uhuhp")
 mesh = SubResource("BoxMesh_thrac")
 
@@ -155,14 +158,16 @@ transform = Transform3D(-0.01762589, 0, -0.99984455, 0, 0.9686922, 0, 0.99984455
 script = null
 
 [node name="Pared 3" parent="." unique_id=112812068 instance=ExtResource("5_thrac")]
-transform = Transform3D(-0.007672876, 0, -1.4092206, 0, 1, 0, 0.9711545, 0, -0.011133939, -6.685928, 0.93507624, 6.659279)
+transform = Transform3D(-0.007672876, 0, -1.4092206, 0, 1, 0, 0.9711545, 0, -0.011133939, -6.685928, 0.93507624, 6.5879927)
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=230830860]
+[node name="pare" type="StaticBody3D" parent="." unique_id=663785130]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="pare" unique_id=230830860]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.264835, 1.3494661, 6.6571717)
 material_override = SubResource("StandardMaterial3D_uhuhp")
 mesh = SubResource("BoxMesh_uhuhp")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1405226492]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="pare" unique_id=1405226492]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.320325, 1.3876023, 6.6508617)
 shape = SubResource("BoxShape3D_thrac")
 
