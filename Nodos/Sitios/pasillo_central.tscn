@@ -71,13 +71,13 @@ transform = Transform3D(1.7006927, 0, 0, 0, 1, 0, 0, 0, 0.30689055, 3.29116, 0.0
 transform = Transform3D(1.6403698, 0, 0, 0, 1, 0, 0, 0, 0.4071754, 3.3184195, 2.6667233, -3.9710808)
 
 [node name="Piso2" parent="." unique_id=1073602832 instance=ExtResource("1_shw7a")]
-transform = Transform3D(5.583695, 0, 0, 0, 1, 0, 0, 0, 0.2929846, -5.701132, 0, 0.7080822)
+transform = Transform3D(5.583695, 0, 0, 0, 1, 0, 0, 0, 0.30632475, -5.701132, 0, 0.7080822)
 
 [node name="Escalera" parent="." unique_id=1162112529 instance=ExtResource("3_thrac")]
 transform = Transform3D(1, 0, 0, 0, 0.74937207, 0, 0, 0, 1, -1.4639196, -0.0035245419, -4.038435)
 
 [node name="Escalera2" parent="." unique_id=1581754803 instance=ExtResource("3_thrac")]
-transform = Transform3D(-0.9999998, 0, 0.0006224234, 0, 0.749, 0, -0.0006224234, 0, -0.9999998, -7.9804325, 0, -1.7033978)
+transform = Transform3D(-0.9999998, 0, 0.0006224234, 0, 0.749, 0, -0.0006224234, 0, -0.9999998, -7.9804325, 0, -1.7195834)
 
 [node name="Piso3" parent="." unique_id=1790765211 instance=ExtResource("1_shw7a")]
 transform = Transform3D(0.51639545, 0, -1.2818955e-11, 0, 0.99999994, 0, 2.910383e-11, 0, 0.19681677, -4.7911286, 1.5268629, -4.451007)
