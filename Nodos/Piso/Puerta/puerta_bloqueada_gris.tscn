@@ -444,6 +444,15 @@ _data = {
 &"desbloquear": SubResource("Animation_pfv5u")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b6jxn"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rx3xl"]
+size = Vector3(0.16931152, 1.5678711, 0.08691406)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a5hja"]
+size = Vector3(0.16931152, 1.2417603, 0.08691406)
+
 [node name="PuertaBloqueadaGris" type="StaticBody3D" unique_id=1690585863 groups=["puertas"]]
 script = ExtResource("1_idpr7")
 estaBloqueada = true
@@ -473,3 +482,20 @@ transform = Transform3D(-0.013808809, 0, 0.99990463, 0, 1, 0, -0.99990463, 0, -0
 [node name="llave" parent="." unique_id=1491281064 instance=ExtResource("7_rx3xl")]
 transform = Transform3D(0.058972962, 0, 0, 0, -2.57779e-09, 0.05897296, 0, -0.05897296, -2.57779e-09, 0.44222265, 0.21390843, -0.04935892)
 visible = false
+
+[node name="Marco" type="Node3D" parent="." unique_id=921919521]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Marco" unique_id=1033234597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0016479492, -0.009521484, 0.5759394)
+material_override = SubResource("StandardMaterial3D_b6jxn")
+mesh = SubResource("BoxMesh_rx3xl")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Marco" unique_id=887918534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0016479492, -0.009521484, -0.5786437)
+material_override = SubResource("StandardMaterial3D_b6jxn")
+mesh = SubResource("BoxMesh_rx3xl")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Marco" unique_id=732179917]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0016479492, 0.8182152, -0.0049054027)
+material_override = SubResource("StandardMaterial3D_b6jxn")
+mesh = SubResource("BoxMesh_a5hja")

@@ -2331,27 +2331,26 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.25
 
 [node name="Lampara1" parent="Lamparas" unique_id=718845395 instance=ExtResource("7_s2m4h")]
 transform = Transform3D(-4.1075264e-08, -1.4950173e-08, 0.9999999, -0.3420201, 0.9396925, 0, -0.9396925, -0.3420201, -4.3711385e-08, 0, 0.838, 0)
-script = null
 
-[node name="LamparaFluorescenteCSG" type="CSGCombiner3D" parent="Lamparas/Lampara1" unique_id=1703727798]
+[node name="LamparaFluorescenteCSG2" type="CSGCombiner3D" parent="Lamparas/Lampara1" unique_id=1703727798]
 
-[node name="CarcasaExterior" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=177549783]
+[node name="CarcasaExterior" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=177549783]
 transform = Transform3D(0.9999999, -5.960464e-08, 0, 2.9802326e-08, 1.0000001, -7.1054274e-15, 0, 0, 1.0000001, -10.419117, -3.84122, 32.284042)
 size = Vector3(0.32, 0.075, 1.25)
 material = SubResource("StandardMaterial3D_ilmsy")
 
-[node name="HuecoInterior" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=1034816740]
+[node name="HuecoInterior" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=1034816740]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419115, -3.8417482, 32.28822)
 operation = 2
 size = Vector3(0.276, 0.075, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="FondoReflector" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=486263732]
+[node name="FondoReflector" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=486263732]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.8062482, 32.28822)
 size = Vector3(0.276, 0.008, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="TuboFluorescente_Izq" type="CSGCylinder3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=379283828]
+[node name="TuboFluorescente_Izq" type="CSGCylinder3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=379283828]
 transform = Transform3D(0.9999999, -1.4210855e-14, 2.9802322e-08, 2.9802326e-08, -4.371139e-08, -0.9999999, 0, 1, -4.371139e-08, -10.489515, -3.8282475, 32.28822)
 radius = 0.015
 height = 1.176
@@ -2359,7 +2358,7 @@ sides = 12
 smooth_faces = false
 material = SubResource("StandardMaterial3D_0onvn")
 
-[node name="TuboFluorescente_Der" type="CSGCylinder3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=429634693]
+[node name="TuboFluorescente_Der" type="CSGCylinder3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=429634693]
 transform = Transform3D(0.9999999, -1.4210855e-14, 2.9802322e-08, 2.9802326e-08, -4.371139e-08, -0.9999999, 0, 1, -4.371139e-08, -10.348717, -3.828248, 32.28822)
 radius = 0.015
 height = 1.176
@@ -2367,67 +2366,67 @@ sides = 12
 smooth_faces = false
 material = SubResource("StandardMaterial3D_0onvn")
 
-[node name="DivisorCentral" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=818994847]
+[node name="DivisorCentral" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=818994847]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847498, 32.28822)
 size = Vector3(0.006, 0.0315, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_1" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=50569170]
+[node name="Rejilla_1" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=50569170]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847498, 31.785717)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_2" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=433875773]
+[node name="Rejilla_2" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=433875773]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847498, 31.886219)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_3" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=1093770354]
+[node name="Rejilla_3" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=1093770354]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847498, 31.986717)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_4" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=1350764022]
+[node name="Rejilla_4" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=1350764022]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847498, 32.08722)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_5" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=1610220946]
+[node name="Rejilla_5" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=1610220946]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847498, 32.18772)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_6" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=767039246]
+[node name="Rejilla_6" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=767039246]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847498, 32.28822)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_7" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=603655306]
+[node name="Rejilla_7" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=603655306]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847498, 32.38872)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_8" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=541396494]
+[node name="Rejilla_8" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=541396494]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847498, 32.48922)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_9" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=917918097]
+[node name="Rejilla_9" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=917918097]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847498, 32.58972)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_10" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=74062767]
+[node name="Rejilla_10" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=74062767]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847498, 32.69022)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_11" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG" unique_id=1351696642]
+[node name="Rejilla_11" type="CSGBox3D" parent="Lamparas/Lampara1/LamparaFluorescenteCSG2" unique_id=1351696642]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847498, 32.79072)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="LuzFluorescente" type="SpotLight3D" parent="Lamparas/Lampara1" unique_id=305192250]
+[node name="LuzFluorescente2" type="SpotLight3D" parent="Lamparas/Lampara1" unique_id=305192250]
 transform = Transform3D(1.0000001, 7.1054274e-15, -2.9802317e-08, 2.9802326e-08, -4.3711395e-08, 1.0000001, 0, -1.0000001, -4.3711392e-08, -10.419115, -3.8972478, 32.28822)
 light_color = Color(0.92, 0.96, 1, 1)
 light_energy = 2.2
@@ -2437,27 +2436,26 @@ spot_angle = 78.0
 
 [node name="Lampara2" parent="Lamparas" unique_id=544597890 instance=ExtResource("7_s2m4h")]
 transform = Transform3D(-4.1075268e-08, -1.4950173e-08, 0.99999994, -0.3420201, 0.93969256, 0, -0.93969256, -0.3420201, -4.3711385e-08, -4, 0.838, 0)
-script = null
 
-[node name="LamparaFluorescenteCSG" type="CSGCombiner3D" parent="Lamparas/Lampara2" unique_id=2067012315]
+[node name="LamparaFluorescenteCSG2" type="CSGCombiner3D" parent="Lamparas/Lampara2" unique_id=2067012315]
 
-[node name="CarcasaExterior" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=1656014162]
+[node name="CarcasaExterior" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=1656014162]
 transform = Transform3D(1, -5.960464e-08, 0, 2.45633e-15, 1.0000001, 0, 0, 3.5527137e-15, 1.0000001, -10.419117, -3.8412194, 32.284042)
 size = Vector3(0.32, 0.075, 1.25)
 material = SubResource("StandardMaterial3D_ilmsy")
 
-[node name="HuecoInterior" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=313733173]
+[node name="HuecoInterior" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=313733173]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419115, -3.8417478, 32.28822)
 operation = 2
 size = Vector3(0.276, 0.075, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="FondoReflector" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=428610054]
+[node name="FondoReflector" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=428610054]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419117, -3.8062477, 32.28822)
 size = Vector3(0.276, 0.008, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="TuboFluorescente_Izq" type="CSGCylinder3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=2114361372]
+[node name="TuboFluorescente_Izq" type="CSGCylinder3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=2114361372]
 transform = Transform3D(1, -1.4210855e-14, 1.1345851e-15, 2.45633e-15, -4.3711395e-08, -1, 0, 1, -4.3711402e-08, -10.489517, -3.8282475, 32.28822)
 radius = 0.015
 height = 1.176
@@ -2465,7 +2463,7 @@ sides = 12
 smooth_faces = false
 material = SubResource("StandardMaterial3D_0onvn")
 
-[node name="TuboFluorescente_Der" type="CSGCylinder3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=17183317]
+[node name="TuboFluorescente_Der" type="CSGCylinder3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=17183317]
 transform = Transform3D(1, -1.4210855e-14, 1.1345851e-15, 2.45633e-15, -4.3711395e-08, -1, 0, 1, -4.3711402e-08, -10.348717, -3.828247, 32.28822)
 radius = 0.015
 height = 1.176
@@ -2473,67 +2471,67 @@ sides = 12
 smooth_faces = false
 material = SubResource("StandardMaterial3D_0onvn")
 
-[node name="DivisorCentral" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=1070596567]
+[node name="DivisorCentral" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=1070596567]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419115, -3.8474975, 32.28822)
 size = Vector3(0.006, 0.0315, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_1" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=462506648]
+[node name="Rejilla_1" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=462506648]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419115, -3.8474975, 31.78572)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_2" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=525745683]
+[node name="Rejilla_2" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=525745683]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419115, -3.8474975, 31.886219)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_3" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=511476486]
+[node name="Rejilla_3" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=511476486]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419115, -3.8474975, 31.986721)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_4" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=159869469]
+[node name="Rejilla_4" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=159869469]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419115, -3.8474975, 32.08722)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_5" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=2016649356]
+[node name="Rejilla_5" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=2016649356]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419115, -3.8474975, 32.18772)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_6" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=720493890]
+[node name="Rejilla_6" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=720493890]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419115, -3.8474975, 32.28822)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_7" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=443752741]
+[node name="Rejilla_7" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=443752741]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419115, -3.8474975, 32.388718)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_8" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=450981092]
+[node name="Rejilla_8" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=450981092]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419115, -3.8474975, 32.48922)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_9" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=48401774]
+[node name="Rejilla_9" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=48401774]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419115, -3.8474975, 32.589718)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_10" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=1107323757]
+[node name="Rejilla_10" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=1107323757]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419115, -3.8474975, 32.69022)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_11" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG" unique_id=804154348]
+[node name="Rejilla_11" type="CSGBox3D" parent="Lamparas/Lampara2/LamparaFluorescenteCSG2" unique_id=804154348]
 transform = Transform3D(1, 2.4563295e-15, 0, 2.45633e-15, 1, 0, 0, 7.1054274e-15, 1, -10.419115, -3.8474975, 32.790718)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="LuzFluorescente" type="SpotLight3D" parent="Lamparas/Lampara2" unique_id=1079980821]
+[node name="LuzFluorescente2" type="SpotLight3D" parent="Lamparas/Lampara2" unique_id=1079980821]
 transform = Transform3D(1.0000001, 0, -2.9802317e-08, 2.9802326e-08, -4.3711392e-08, 1.0000001, 7.1054274e-15, -1.0000001, -4.37114e-08, -10.419115, -3.8972473, 32.28822)
 light_color = Color(0.92, 0.96, 1, 1)
 light_energy = 2.2
@@ -2543,27 +2541,26 @@ spot_angle = 78.0
 
 [node name="Lampara3" parent="Lamparas" unique_id=479521453 instance=ExtResource("7_s2m4h")]
 transform = Transform3D(-4.1075264e-08, -1.4950173e-08, 0.9999999, -0.3420201, 0.9396925, 0, -0.9396925, -0.3420201, -4.3711385e-08, -9, 0.838, 0)
-script = null
 
-[node name="LamparaFluorescenteCSG" type="CSGCombiner3D" parent="Lamparas/Lampara3" unique_id=713144347]
+[node name="LamparaFluorescenteCSG2" type="CSGCombiner3D" parent="Lamparas/Lampara3" unique_id=713144347]
 
-[node name="CarcasaExterior" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=1443712038]
+[node name="CarcasaExterior" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=1443712038]
 transform = Transform3D(0.9999999, -5.960464e-08, 0, 2.9802326e-08, 1.0000001, -7.1054274e-15, 0, 0, 1.0000001, -10.419117, -3.8412197, 32.284042)
 size = Vector3(0.32, 0.075, 1.25)
 material = SubResource("StandardMaterial3D_ilmsy")
 
-[node name="HuecoInterior" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=1009965078]
+[node name="HuecoInterior" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=1009965078]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.8417485, 32.288216)
 operation = 2
 size = Vector3(0.276, 0.075, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="FondoReflector" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=1563286971]
+[node name="FondoReflector" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=1563286971]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.806248, 32.288216)
 size = Vector3(0.276, 0.008, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="TuboFluorescente_Izq" type="CSGCylinder3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=1813333860]
+[node name="TuboFluorescente_Izq" type="CSGCylinder3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=1813333860]
 transform = Transform3D(0.9999999, -1.4210855e-14, 2.9802322e-08, 2.9802326e-08, -4.371139e-08, -0.9999999, 0, 1, -4.371139e-08, -10.489516, -3.8282478, 32.288216)
 radius = 0.015
 height = 1.176
@@ -2571,7 +2568,7 @@ sides = 12
 smooth_faces = false
 material = SubResource("StandardMaterial3D_0onvn")
 
-[node name="TuboFluorescente_Der" type="CSGCylinder3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=1249810470]
+[node name="TuboFluorescente_Der" type="CSGCylinder3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=1249810470]
 transform = Transform3D(0.9999999, -1.4210855e-14, 2.9802322e-08, 2.9802326e-08, -4.371139e-08, -0.9999999, 0, 1, -4.371139e-08, -10.348717, -3.8282478, 32.288216)
 radius = 0.015
 height = 1.176
@@ -2579,67 +2576,67 @@ sides = 12
 smooth_faces = false
 material = SubResource("StandardMaterial3D_0onvn")
 
-[node name="DivisorCentral" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=1771879307]
+[node name="DivisorCentral" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=1771879307]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.8474977, 32.288216)
 size = Vector3(0.006, 0.0315, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_1" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=1817602954]
+[node name="Rejilla_1" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=1817602954]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.8474972, 31.785719)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_2" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=222764694]
+[node name="Rejilla_2" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=222764694]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.8474977, 31.886217)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_3" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=1508211300]
+[node name="Rejilla_3" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=1508211300]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.8474977, 31.98672)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_4" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=2017235837]
+[node name="Rejilla_4" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=2017235837]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.8474977, 32.08722)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_5" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=343587187]
+[node name="Rejilla_5" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=343587187]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.8474977, 32.18772)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_6" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=2007642456]
+[node name="Rejilla_6" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=2007642456]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.8474977, 32.288216)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_7" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=296209043]
+[node name="Rejilla_7" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=296209043]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.8474977, 32.388718)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_8" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=1605895927]
+[node name="Rejilla_8" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=1605895927]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.8474977, 32.48922)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_9" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=1803851661]
+[node name="Rejilla_9" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=1803851661]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.8474977, 32.589714)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_10" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=1133844144]
+[node name="Rejilla_10" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=1133844144]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.8474977, 32.690216)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_11" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG" unique_id=1611033641]
+[node name="Rejilla_11" type="CSGBox3D" parent="Lamparas/Lampara3/LamparaFluorescenteCSG2" unique_id=1611033641]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.8474977, 32.790718)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="LuzFluorescente" type="SpotLight3D" parent="Lamparas/Lampara3" unique_id=1153053314]
+[node name="LuzFluorescente2" type="SpotLight3D" parent="Lamparas/Lampara3" unique_id=1153053314]
 transform = Transform3D(1.0000001, 7.1054274e-15, -2.9802317e-08, 2.9802326e-08, -4.3711395e-08, 1.0000001, 0, -1.0000001, -4.3711392e-08, -10.419117, -3.897248, 32.288216)
 light_color = Color(0.92, 0.96, 1, 1)
 light_energy = 2.2
@@ -2649,27 +2646,26 @@ spot_angle = 78.0
 
 [node name="Lampara4" parent="Lamparas" unique_id=1651632167 instance=ExtResource("7_s2m4h")]
 transform = Transform3D(-4.1075264e-08, -1.4950173e-08, 0.9999999, -0.3420201, 0.9396925, 0, -0.9396925, -0.3420201, -4.3711385e-08, -14, 0.838, 0)
-script = null
 
-[node name="LamparaFluorescenteCSG" type="CSGCombiner3D" parent="Lamparas/Lampara4" unique_id=773036601]
+[node name="LamparaFluorescenteCSG2" type="CSGCombiner3D" parent="Lamparas/Lampara4" unique_id=773036601]
 
-[node name="CarcasaExterior" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=880251835]
+[node name="CarcasaExterior" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=880251835]
 transform = Transform3D(0.9999999, -5.960464e-08, 0, 2.9802326e-08, 1.0000001, -7.1054274e-15, 0, 0, 1.0000001, -10.419117, -3.841219, 32.28404)
 size = Vector3(0.32, 0.075, 1.25)
 material = SubResource("StandardMaterial3D_ilmsy")
 
-[node name="HuecoInterior" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=1484959155]
+[node name="HuecoInterior" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=1484959155]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.8417482, 32.28821)
 operation = 2
 size = Vector3(0.276, 0.075, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="FondoReflector" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=333096722]
+[node name="FondoReflector" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=333096722]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.8062472, 32.28821)
 size = Vector3(0.276, 0.008, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="TuboFluorescente_Izq" type="CSGCylinder3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=58535785]
+[node name="TuboFluorescente_Izq" type="CSGCylinder3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=58535785]
 transform = Transform3D(0.9999999, -1.4210855e-14, 2.9802322e-08, 2.9802326e-08, -4.371139e-08, -0.9999999, 0, 1, -4.371139e-08, -10.489517, -3.828247, 32.28821)
 radius = 0.015
 height = 1.176
@@ -2677,7 +2673,7 @@ sides = 12
 smooth_faces = false
 material = SubResource("StandardMaterial3D_0onvn")
 
-[node name="TuboFluorescente_Der" type="CSGCylinder3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=1731119226]
+[node name="TuboFluorescente_Der" type="CSGCylinder3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=1731119226]
 transform = Transform3D(0.9999999, -1.4210855e-14, 2.9802322e-08, 2.9802326e-08, -4.371139e-08, -0.9999999, 0, 1, -4.371139e-08, -10.348718, -3.8282475, 32.28821)
 radius = 0.015
 height = 1.176
@@ -2685,67 +2681,67 @@ sides = 12
 smooth_faces = false
 material = SubResource("StandardMaterial3D_0onvn")
 
-[node name="DivisorCentral" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=535252394]
+[node name="DivisorCentral" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=535252394]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.847497, 32.28821)
 size = Vector3(0.006, 0.0315, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_1" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=193181336]
+[node name="Rejilla_1" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=193181336]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.847497, 31.785717)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_2" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=1638853942]
+[node name="Rejilla_2" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=1638853942]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.847497, 31.886215)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_3" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=1880257417]
+[node name="Rejilla_3" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=1880257417]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.847497, 31.986717)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_4" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=1499820728]
+[node name="Rejilla_4" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=1499820728]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.847497, 32.087215)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_5" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=79524689]
+[node name="Rejilla_5" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=79524689]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.847497, 32.187717)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_6" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=919121533]
+[node name="Rejilla_6" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=919121533]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.847497, 32.28821)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_7" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=850982995]
+[node name="Rejilla_7" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=850982995]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.847497, 32.388714)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_8" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=3229867]
+[node name="Rejilla_8" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=3229867]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419117, -3.847497, 32.489216)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_9" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=1915030222]
+[node name="Rejilla_9" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=1915030222]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847497, 32.58971)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_10" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=2074235780]
+[node name="Rejilla_10" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=2074235780]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847497, 32.690212)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_11" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG" unique_id=802293043]
+[node name="Rejilla_11" type="CSGBox3D" parent="Lamparas/Lampara4/LamparaFluorescenteCSG2" unique_id=802293043]
 transform = Transform3D(0.9999999, -2.980232e-08, 0, 2.9802326e-08, 0.9999999, 0, 0, 0, 1, -10.419116, -3.847497, 32.790714)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="LuzFluorescente" type="SpotLight3D" parent="Lamparas/Lampara4" unique_id=837790211]
+[node name="LuzFluorescente2" type="SpotLight3D" parent="Lamparas/Lampara4" unique_id=837790211]
 transform = Transform3D(1.0000001, 7.1054274e-15, -2.9802317e-08, 2.9802326e-08, -4.3711395e-08, 1.0000001, 0, -1.0000001, -4.3711392e-08, -10.419117, -3.8972473, 32.28821)
 light_color = Color(0.92, 0.96, 1, 1)
 light_energy = 2.2
@@ -2755,27 +2751,26 @@ spot_angle = 78.0
 
 [node name="Lampara5" parent="Lamparas" unique_id=1373589810 instance=ExtResource("7_s2m4h")]
 transform = Transform3D(-4.107526e-08, -1.4950169e-08, 0.9999999, -0.34202006, 0.93969244, 0, -0.93969244, -0.34202006, -4.3711385e-08, -18.773697, 0.838, -9.892022e-09)
-script = null
 
-[node name="LamparaFluorescenteCSG" type="CSGCombiner3D" parent="Lamparas/Lampara5" unique_id=472363341]
+[node name="LamparaFluorescenteCSG2" type="CSGCombiner3D" parent="Lamparas/Lampara5" unique_id=472363341]
 
-[node name="CarcasaExterior" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=2072052491]
+[node name="CarcasaExterior" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=2072052491]
 transform = Transform3D(1, -5.960464e-08, -7.1054274e-15, 5.9604645e-08, 1.0000001, 3.5527137e-15, -1.4210855e-14, 0, 1.0000004, -10.419118, -3.8412204, 32.28405)
 size = Vector3(0.32, 0.075, 1.25)
 material = SubResource("StandardMaterial3D_ilmsy")
 
-[node name="HuecoInterior" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=1442244935]
+[node name="HuecoInterior" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=1442244935]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419118, -3.8417487, 32.288223)
 operation = 2
 size = Vector3(0.276, 0.075, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="FondoReflector" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=477816581]
+[node name="FondoReflector" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=477816581]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419118, -3.8062477, 32.288223)
 size = Vector3(0.276, 0.008, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="TuboFluorescente_Izq" type="CSGCylinder3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=1827832786]
+[node name="TuboFluorescente_Izq" type="CSGCylinder3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=1827832786]
 transform = Transform3D(1, -1.4210855e-14, 5.9604645e-08, 5.9604645e-08, -4.371139e-08, -1, -1.4210855e-14, 1.0000002, -4.3711402e-08, -10.489518, -3.828249, 32.288223)
 radius = 0.015
 height = 1.176
@@ -2783,7 +2778,7 @@ sides = 12
 smooth_faces = false
 material = SubResource("StandardMaterial3D_0onvn")
 
-[node name="TuboFluorescente_Der" type="CSGCylinder3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=248571148]
+[node name="TuboFluorescente_Der" type="CSGCylinder3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=248571148]
 transform = Transform3D(1, -1.4210855e-14, 5.9604645e-08, 5.9604645e-08, -4.371139e-08, -1, -1.4210855e-14, 1.0000002, -4.3711402e-08, -10.348718, -3.8282485, 32.288223)
 radius = 0.015
 height = 1.176
@@ -2791,67 +2786,67 @@ sides = 12
 smooth_faces = false
 material = SubResource("StandardMaterial3D_0onvn")
 
-[node name="DivisorCentral" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=2142797408]
+[node name="DivisorCentral" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=2142797408]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419118, -3.847499, 32.288223)
 size = Vector3(0.006, 0.0315, 1.206)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_1" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=1111590803]
+[node name="Rejilla_1" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=1111590803]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419117, -3.847499, 31.785727)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_2" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=1891801223]
+[node name="Rejilla_2" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=1891801223]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419117, -3.847499, 31.886225)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_3" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=1390709153]
+[node name="Rejilla_3" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=1390709153]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419117, -3.847499, 31.986727)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_4" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=1638356549]
+[node name="Rejilla_4" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=1638356549]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419117, -3.847499, 32.087227)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_5" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=1245109952]
+[node name="Rejilla_5" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=1245109952]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419117, -3.847499, 32.18773)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_6" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=1576806560]
+[node name="Rejilla_6" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=1576806560]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419118, -3.847499, 32.288223)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_7" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=1683172459]
+[node name="Rejilla_7" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=1683172459]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419118, -3.847499, 32.388725)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_8" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=48617483]
+[node name="Rejilla_8" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=48617483]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419118, -3.847499, 32.489227)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_9" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=2021498835]
+[node name="Rejilla_9" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=2021498835]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419118, -3.847499, 32.58972)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_10" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=766380555]
+[node name="Rejilla_10" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=766380555]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419118, -3.847499, 32.690224)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="Rejilla_11" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG" unique_id=1341653172]
+[node name="Rejilla_11" type="CSGBox3D" parent="Lamparas/Lampara5/LamparaFluorescenteCSG2" unique_id=1341653172]
 transform = Transform3D(1, -5.960464e-08, -1.4210855e-14, 5.9604645e-08, 1, 0, -1.4210855e-14, 0, 1.0000002, -10.419118, -3.847499, 32.790726)
 size = Vector3(0.276, 0.0315, 0.004)
 material = SubResource("StandardMaterial3D_b0gda")
 
-[node name="LuzFluorescente" type="SpotLight3D" parent="Lamparas/Lampara5" unique_id=1998220953]
+[node name="LuzFluorescente2" type="SpotLight3D" parent="Lamparas/Lampara5" unique_id=1998220953]
 transform = Transform3D(1.0000002, 7.1054274e-15, -2.9802317e-08, 2.9802326e-08, -4.37114e-08, 1.0000002, -1.4210855e-14, -1.0000002, -4.37114e-08, -10.419118, -3.8972478, 32.288223)
 light_color = Color(0.92, 0.96, 1, 1)
 light_energy = 2.2
