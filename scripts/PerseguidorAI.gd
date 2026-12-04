@@ -16,7 +16,12 @@ extends CharacterBody3D
 
 @export_category("Patrol Waypoints")
 @export var patrol_markers: Array[Node3D] = []
-
+@onready var ray_puerta: RayCast3D = $RayPuerta
+@export_category("Daño")
+@export var dano_ataque: int = 100
+@export var rango_ataque: float = 1.4
+@export var tiempo_pausa_golpe: float = 2.0
+var esta_en_pausa_ataque: bool = false
 # Estructuras de datos
 var patrol_queue: CircularQueue = CircularQueue.new()
 var alert_pq: PriorityQueue = PriorityQueue.new()
@@ -80,7 +85,11 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= gravity * delta
 	else:
 		velocity.y = 0
-
+	if esta_en_pausa_ataque:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		move_and_slide()
+		return
 	# Evaluar el Árbol Binario de Decisión desde la raíz
 	if brain_tree != null:
 		brain_tree.evaluate()
@@ -101,7 +110,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, current_speed)
 		velocity.z = move_toward(velocity.z, 0, current_speed)
-
+	_revisar_puerta_enfrente()
+	_verificar_ataque_jugador()
 	move_and_slide()
 	_update_animations()
 
@@ -223,3 +233,45 @@ func _update_animations() -> void:
 	
 	if anim_player.current_animation != target_anim:
 		anim_player.play(target_anim, 0.2)
+func _revisar_puerta_enfrente() -> void:
+	if ray_puerta and ray_puerta.is_colliding():
+		var objeto = ray_puerta.get_collider()
+		if objeto == null:
+			return
+		
+		# Busca si el collider o alguno de sus nodos padres tiene el método de abrir puerta
+		var nodo_actual: Node = objeto
+		while nodo_actual != null:
+			if nodo_actual.has_method("abrir_por_perseguidor"):
+				nodo_actual.abrir_por_perseguidor()
+				break
+			nodo_actual = nodo_actual.get_parent()
+func _verificar_ataque_jugador() -> void:
+	if player == null or esta_en_pausa_ataque:
+		return
+	
+	# Calcula la distancia real al jugador
+	var distancia: float = global_position.distance_to(player.global_position)
+	
+	if distancia <= rango_ataque:
+		_ejecutar_golpe()
+
+func _ejecutar_golpe() -> void:
+	if not is_inside_tree():
+		return
+	esta_en_pausa_ataque = true
+	velocity.x = 0.0
+	velocity.z = 0.0
+	
+	# Opcional: si tienes animación de ataque o recuperación, reprodúcela aquí
+	# if anim_player and anim_player.has_animation("Atacar"):
+	#     anim_player.play("Atacar")
+	
+	# Aplica los 100 puntos de daño al jugador
+	if player and is_instance_valid(player) and player.has_method("recibir_dano"):
+		player.recibir_dano(dano_ataque, self)
+	
+	# Espera los 2 segundos quieto antes de volver a perseguir
+	await get_tree().create_timer(tiempo_pausa_golpe).timeout
+	if is_inside_tree():
+		esta_en_pausa_ataque = false

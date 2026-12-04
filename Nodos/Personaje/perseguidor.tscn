@@ -3472,6 +3472,7 @@ _data = {
 
 [node name="Perseguidor" type="CharacterBody3D" unique_id=975440235]
 script = ExtResource("1_oevsf")
+tiempo_pausa_golpe = 5.0
 
 [node name="Mesh" type="Node3D" parent="." unique_id=1670784476]
 transform = Transform3D(1, 0, 0, 0, 0.8800663, 0, 0, 0, 1, 0, -0.073, 0)
@@ -3961,6 +3962,8 @@ shape = SubResource("CapsuleShape3D_k6p7c")
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=25202481]
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=305439637]
+path_desired_distance = 0.6
+debug_enabled = true
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1140466978]
 transform = Transform3D(0.9374158, 0, 0, 0, 0.7590179, 0, 0, 0, 1, -0.00014826772, 0.8322257, 0)
@@ -3971,3 +3974,7 @@ shape = SubResource("CapsuleShape3D_7e8l2")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=720857693]
 root_node = NodePath("../Mesh")
 libraries/ = SubResource("AnimationLibrary_5trdt")
+
+[node name="RayPuerta" type="RayCast3D" parent="." unique_id=1714814342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93494606, 0)
+target_position = Vector3(0, 0, -2)

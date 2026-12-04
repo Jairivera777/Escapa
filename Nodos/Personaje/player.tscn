@@ -1,11 +1,13 @@
 [gd_scene format=4 uid="uid://cr2ersq7g6q6f"]
 
 [ext_resource type="Script" uid="uid://dks0fctrchlqf" path="res://scripts/Player.gd" id="1_hn6di"]
-[ext_resource type="Texture2D" uid="uid://cgvk6iu38opk3" path="res://Assets/Models/Characters/skin 2.001.png" id="2_3biy7"]
+[ext_resource type="Texture2D" uid="uid://brc2jrnqs5t0o" path="res://Assets/Models/Characters/skin 2.001.png" id="2_3biy7"]
 [ext_resource type="AudioStream" uid="uid://nmkcp1touexf" path="res://Assets/Audios/Persona Corriendo 🔊- Efecto de Sonido🏃_♀️.mp3" id="2_5uylt"]
 [ext_resource type="Script" uid="uid://btnsmtuum1e5o" path="res://scripts/reticula.gd" id="2_mv1uk"]
-[ext_resource type="Texture2D" uid="uid://diwlpt6mxrxqe" path="res://Assets/Models/Characters/skin personake.png" id="3_ecjso"]
+[ext_resource type="Texture2D" uid="uid://bf18b8xrtua6p" path="res://Assets/Models/Characters/skin personake.png" id="3_ecjso"]
 [ext_resource type="PackedScene" uid="uid://crrx1e4rbr5uy" path="res://Nodos/Personaje/hot_bar.tscn" id="3_w0lj1"]
+[ext_resource type="Theme" uid="uid://xeq10deip0ht" path="res://Assets/Letra/new_theme.tres" id="7_0k053"]
+[ext_resource type="Texture2D" uid="uid://igq0fpwr78dd" path="res://Assets/Imagenes/corazon.png" id="7_ecjso"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_okhw2"]
 resource_name = "Mat_Joints"
@@ -3479,6 +3481,13 @@ _data = {
 &"Walk": SubResource("Animation_yr6iu")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jo26l"]
+bg_color = Color(0, 0, 0, 1)
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7e8l2"]
+bg_color = Color(1, 0.1882353, 0.1882353, 1)
+
 [node name="Player" type="CharacterBody3D" unique_id=975440235 groups=["jugador"]]
 script = ExtResource("1_hn6di")
 
@@ -4007,5 +4016,75 @@ mouse_filter = 2
 script = ExtResource("2_mv1uk")
 
 [node name="hotBar" parent="CanvasLayer" unique_id=1634060480 instance=ExtResource("3_w0lj1")]
+
+[node name="HUD" type="Control" parent="CanvasLayer" unique_id=1336527490]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("7_0k053")
+
+[node name="ContenedorVida" type="HBoxContainer" parent="CanvasLayer/HUD" unique_id=1237900697]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 320.0
+offset_bottom = 60.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/HUD/ContenedorVida" unique_id=340196418]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("7_ecjso")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BarraVida" type="ProgressBar" parent="CanvasLayer/HUD/ContenedorVida" unique_id=496539222]
+custom_minimum_size = Vector2(220, 20)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_jo26l")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7e8l2")
+value = 100.0
+
+[node name="PantallaGameOver" type="ColorRect" parent="CanvasLayer" unique_id=919140103]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.003921569, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PantallaGameOver" unique_id=442981848]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/PantallaGameOver/VBoxContainer" unique_id=1895177287]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "HAS MUERTO"
+
+[node name="BtnReintentar" type="Button" parent="CanvasLayer/PantallaGameOver/VBoxContainer" unique_id=920037693]
+layout_mode = 2
+text = "REINTENTAR"
+
+[node name="BtnMenu" type="Button" parent="CanvasLayer/PantallaGameOver/VBoxContainer" unique_id=1225783233]
+layout_mode = 2
+text = "VOLVER AL MENU
+"
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=25202481]
