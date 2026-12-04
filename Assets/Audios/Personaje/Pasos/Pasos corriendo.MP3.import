@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dsj04jkjjk3qb"
+path="res://.godot/imported/Pasos corriendo.MP3-88d3ceb8ce75dc7f91c518259231b2dd.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audios/Personaje/Pasos/Pasos corriendo.MP3"
+dest_files=["res://.godot/imported/Pasos corriendo.MP3-88d3ceb8ce75dc7f91c518259231b2dd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

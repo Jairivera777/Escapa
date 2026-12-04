@@ -27,7 +27,7 @@ var vida_actual : int = 100
 @onready var pantalla_game_over: ColorRect = $CanvasLayer/PantallaGameOver
 @onready var btn_reintentar: Button = $CanvasLayer/PantallaGameOver/VBoxContainer/BtnReintentar
 @onready var btn_menu: Button = $CanvasLayer/PantallaGameOver/VBoxContainer/BtnMenu
-
+@onready var sonido_muerte: AudioStreamPlayer = $SonidoMuerte
 var esta_muerto: bool = false
 @onready var luzLinterna = $Camera3D/SpotLight3D
 var tieneLinterna : bool = false
@@ -193,7 +193,8 @@ func aumentar_vida_maxima(extra: int) -> void:
 func _iniciar_secuencia_muerte(atacante: Node3D) -> void:
 	esta_muerto = true
 	velocity = Vector3.ZERO
-	
+	if sonido_muerte:
+		sonido_muerte.play()
 	# 1. Gira la cámara hacia la cara del perseguidor y simula caer al suelo
 	if atacante and is_instance_valid(atacante):
 		var punto_cara: Vector3 = atacante.global_position + Vector3(0, 1.5, 0)
