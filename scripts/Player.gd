@@ -125,6 +125,8 @@ func interactuarObjeto(delta : float):
 					var slotSeleccionado = inventario[hotbar.slotActivo] if hotbar else null
 					puerta.interactuar(true, slotSeleccionado, self)
 					puerta = null
+			if Input.is_action_pressed("Interactuar") and objeto.has_method("interactuar") and objeto.is_in_group("Curativos"):
+				objeto.interactuar(self)
 			if Input.is_action_just_released("Interactuar"):
 				if puerta != null:
 					if tiempo < 0.25:

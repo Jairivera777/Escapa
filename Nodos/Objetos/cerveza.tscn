@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dfd5csgboyyf7"]
+
+[ext_resource type="Script" uid="uid://d2af4l3e61vne" path="res://scripts/objetoCurativo.gd" id="1_0uxwx"]
+[ext_resource type="PackedScene" uid="uid://rdcvar6c0xwk" path="res://Assets/Models/Objects/cerveza.blend" id="2_j3wgg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jo26l"]
+size = Vector3(0.12683105, 0.36920547, 0.08959961)
+
+[node name="Cerveza" type="StaticBody3D" unique_id=1859819765 groups=["Curativos"]]
+script = ExtResource("1_0uxwx")
+
+[node name="cerveza" parent="." unique_id=309303812 instance=ExtResource("2_j3wgg")]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, -0.13779768, 0.018)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=489732363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0053100586, 0.036367416, 0.020141602)
+shape = SubResource("BoxShape3D_jo26l")

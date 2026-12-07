@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://r5yw6mh7p85n"]
+[gd_scene format=3 uid="uid://ckyjqaa1f88m0"]
 
 [ext_resource type="Script" uid="uid://d2af4l3e61vne" path="res://scripts/objetoCurativo.gd" id="1_wvtp4"]
-[ext_resource type="PackedScene" path="res://Assets/Models/Objects/Cigarillo.blend" id="2_dx8os"]
+[ext_resource type="PackedScene" uid="uid://cwk34yqbx8slm" path="res://Assets/Models/Objects/Cigarillo.blend" id="2_dx8os"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jo26l"]
 size = Vector3(0.05114746, 0.09838104, 0.18136597)
