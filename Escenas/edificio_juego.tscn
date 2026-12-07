@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" uid="uid://deewhw1issq8h" path="res://Nodos/Sitios/salonEstructuras.tscn" id="8_k8s58"]
 [ext_resource type="PackedScene" uid="uid://ck3po8l2xx6vr" path="res://Nodos/Piso/Pisos/piso_piso1.tscn" id="9_6s0fq"]
 [ext_resource type="PackedScene" uid="uid://c68njb7gcn7n4" path="res://Nodos/Piso/Pisos/piso_piso1_2.tscn" id="10_j2hef"]
-[ext_resource type="PackedScene" uid="uid://c4hrm6l12obea" path="res://Escenas/puerta_salon.tscn" id="10_u8kft"]
 [ext_resource type="PackedScene" uid="uid://drsdivocwkmxp" path="res://Nodos/Piso/Paredes/Pared Izq 2.tscn" id="11_53gp4"]
 [ext_resource type="PackedScene" uid="uid://bkfw4on2hifrl" path="res://Nodos/Piso/Techo/techo.tscn" id="11_psdsv"]
 [ext_resource type="PackedScene" uid="uid://b21px6qlb4blu" path="res://Escenas/lampara.tscn" id="12_acb4e"]
@@ -25,7 +24,6 @@
 [ext_resource type="PackedScene" uid="uid://bsnqtblxoraqx" path="res://Nodos/Piso/Paredes/ventana.tscn" id="16_v6m8i"]
 [ext_resource type="PackedScene" uid="uid://cm0b7e7p07wgt" path="res://Nodos/Sitios/salon.tscn" id="18_7igic"]
 [ext_resource type="PackedScene" uid="uid://cnqh4mkfds4fx" path="res://Escenas/pausa.tscn" id="19_7voeb"]
-[ext_resource type="PackedScene" uid="uid://cn6vo8re1x8oc" path="res://Escenas/escaleras_modulo.tscn" id="26_iyg4m"]
 [ext_resource type="PackedScene" uid="uid://rgbwcsad27rb" path="res://Escenas/techo_con_luces_rejilla.tscn" id="27_8114p"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_jo26l"]

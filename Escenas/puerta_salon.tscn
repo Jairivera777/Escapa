@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://c4hrm6l12obea"]
-
-[ext_resource type="Script" uid="uid://cx78e8cd8qb8y" path="res://puerta_salon.gd" id="1_mpj6k"]
-
-[node name="Puerta_salon" type="Node3D" unique_id=1509964776]
-script = ExtResource("1_mpj6k")

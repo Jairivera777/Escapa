@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dovcfiy78aabt"]
 
 [ext_resource type="PackedScene" uid="uid://ck3po8l2xx6vr" path="res://Nodos/Piso/Pisos/piso_piso1.tscn" id="1_fcvrt"]
-[ext_resource type="PackedScene" uid="uid://c4hrm6l12obea" path="res://escenas/puerta_salon.tscn" id="2_ab05e"]
+[ext_resource type="PackedScene" uid="uid://c4hrm6l12obea" path="res://Escenas/puerta_salon.tscn" id="2_ab05e"]
 [ext_resource type="PackedScene" uid="uid://bkfw4on2hifrl" path="res://Nodos/Piso/Techo/techo.tscn" id="2_fxa8f"]
 [ext_resource type="PackedScene" uid="uid://bfhk6m441q5p1" path="res://Nodos/Piso/Paredes/pared3.tscn" id="5_yq1ts"]
 [ext_resource type="PackedScene" uid="uid://b21px6qlb4blu" path="res://Escenas/lampara.tscn" id="7_s2m4h"]
@@ -453,23 +453,6 @@ mesh = SubResource("BoxMesh_xqcr5")
 transform = Transform3D(-0.00015913509, 0, 0.99999994, 0, 1.2984371, 0, -0.99999994, 0, -0.00015913509, -10.578005, 4.4373646, 4.3974595)
 material_override = SubResource("StandardMaterial3D_ab05e")
 mesh = SubResource("BoxMesh_p7vnb")
-
-[node name="Puertas" type="Node3D" parent="." unique_id=1505899834]
-
-[node name="Puerta1" parent="Puertas" unique_id=1509964776 instance=ExtResource("2_ab05e")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.747856, 1.4811426, -15.240673)
-
-[node name="Puerta2" parent="Puertas" unique_id=392612019 instance=ExtResource("2_ab05e")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.089588, 1.4809998, -15.240688)
-
-[node name="Puerta3" parent="Puertas" unique_id=173320877 instance=ExtResource("2_ab05e")]
-transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 14.199657, 1.4809998, -14.137958)
-
-[node name="Puerta4" parent="Puertas" unique_id=1867655251 instance=ExtResource("2_ab05e")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.2, 1.4809998, -1.5846632)
-
-[node name="Puerta5" parent="Puertas" unique_id=35375329 instance=ExtResource("2_ab05e")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.2, 1.4809998, 3.7034092)
 
 [node name="Techos" type="Node3D" parent="." unique_id=962176291]
 

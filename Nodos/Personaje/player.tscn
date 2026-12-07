@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dks0fctrchlqf" path="res://scripts/Player.gd" id="1_hn6di"]
 [ext_resource type="Texture2D" uid="uid://brc2jrnqs5t0o" path="res://Assets/Models/Characters/skin 2.001.png" id="2_3biy7"]
-[ext_resource type="AudioStream" path="res://Assets/Audios/Persona Corriendo 🔊- Efecto de Sonido🏃_♀️.mp3" id="2_5uylt"]
+[ext_resource type="AudioStream" uid="uid://nmkcp1touexf" path="res://Assets/Audios/Personaje/Pasos/Persona Corriendo 🔊- Efecto de Sonido🏃_♀️.mp3" id="2_5uylt"]
 [ext_resource type="Script" uid="uid://btnsmtuum1e5o" path="res://scripts/reticula.gd" id="2_mv1uk"]
 [ext_resource type="Texture2D" uid="uid://bf18b8xrtua6p" path="res://Assets/Models/Characters/skin personake.png" id="3_ecjso"]
 [ext_resource type="PackedScene" uid="uid://crrx1e4rbr5uy" path="res://Nodos/Personaje/hot_bar.tscn" id="3_w0lj1"]

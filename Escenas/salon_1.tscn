@@ -361,7 +361,7 @@ albedo_color = Color(0.9, 0.9, 0.88, 1)
 roughness = 0.85
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57uyi"]
-albedo_color = Color(0.56, 0.25, 0.16, 1)
+albedo_color = Color(0.6, 0.45882353, 0.25882354, 1)
 roughness = 0.9
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mfqmu"]
@@ -1739,9 +1739,9 @@ size = Vector3(6.8, 0.12, 0.03)
 material = SubResource("StandardMaterial3D_mfqmu")
 
 [node name="ParedLadrilloFrente" type="CSGBox3D" parent="GeometriaSalon/Estructura" unique_id=904379657]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.6, -4.625)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.6, -4.740625)
 use_collision = true
-size = Vector3(0.2, 3.2, 0.35)
+size = Vector3(0.2, 3.2, 0.58125)
 material = SubResource("StandardMaterial3D_57uyi")
 
 [node name="ParedLadrilloDintel" type="CSGBox3D" parent="GeometriaSalon/Estructura" unique_id=2082452348]
@@ -1751,9 +1751,9 @@ size = Vector3(0.2, 0.95, 1.05)
 material = SubResource("StandardMaterial3D_57uyi")
 
 [node name="ParedLadrilloLarga" type="CSGBox3D" parent="GeometriaSalon/Estructura" unique_id=1927079246]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.6, 0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.6, 0.79941434)
 use_collision = true
-size = Vector3(0.2, 3.2, 8.2)
+size = Vector3(0.2, 3.2, 8.3988285)
 material = SubResource("StandardMaterial3D_57uyi")
 
 [node name="PuertaMadera" type="Node3D" parent="GeometriaSalon/Estructura" unique_id=1123048147]
@@ -4105,3 +4105,5 @@ mesh = SubResource("BoxMesh_3vyre")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.29)
 material_override = SubResource("StandardMaterial3D_a4v5w")
 mesh = SubResource("BoxMesh_44jcn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1308830333]

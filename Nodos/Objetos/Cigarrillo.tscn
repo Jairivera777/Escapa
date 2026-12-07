@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://r5yw6mh7p85n"]
+
+[ext_resource type="Script" uid="uid://d2af4l3e61vne" path="res://scripts/objetoCurativo.gd" id="1_wvtp4"]
+[ext_resource type="PackedScene" path="res://Assets/Models/Objects/Cigarillo.blend" id="2_dx8os"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jo26l"]
+size = Vector3(0.05114746, 0.09838104, 0.18136597)
+
+[node name="Porro" type="StaticBody3D" unique_id=540108529 groups=["Curativos"]]
+script = ExtResource("1_wvtp4")
+nombre_objeto = "Cigarrillo"
+cantidad_curacion = 50
+
+[node name="Cigarillo" parent="." unique_id=1331097977 instance=ExtResource("2_dx8os")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.003)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=107170971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006164551, 0.032001495, 0.041305542)
+shape = SubResource("BoxShape3D_jo26l")
