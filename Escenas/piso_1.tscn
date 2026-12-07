@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://c7uygr6vomk3x" path="res://Nodos/Sitios/pasillo_izq.tscn" id="3_hr374"]
 [ext_resource type="PackedScene" uid="uid://cnqh4mkfds4fx" path="res://Escenas/pausa.tscn" id="4_uhuhp"]
 [ext_resource type="PackedScene" uid="uid://ds1g1t1vwnq6q" path="res://Escenas/salon_1.tscn" id="5_b7c5y"]
-[ext_resource type="PackedScene" uid="uid://cm0b7e7p07wgt" path="res://Nodos/Sitios/salon.tscn" id="7_hr374"]
 [ext_resource type="PackedScene" uid="uid://bkfw4on2hifrl" path="res://Nodos/Piso/Techo/techo.tscn" id="9_cp2g5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7e8l2"]
@@ -29,10 +28,10 @@ size = Vector3(0.6912842, 2.5342407, 0.7363281)
 albedo_color = Color(0.6, 0.45882353, 0.25882354, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_jwamv"]
-size = Vector3(95.00668, 2.4353027, 0.2421875)
+size = Vector3(73.520226, 2.4353027, 0.2421875)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7e8l2"]
-size = Vector3(95.02247, 2.5194702, 0.38671875)
+size = Vector3(73.59302, 2.5194702, 0.38671875)
 
 [node name="Piso 1" type="Node3D" unique_id=996878730]
 
@@ -68,7 +67,7 @@ mesh = SubResource("BoxMesh_7e8l2")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -21.15869, 0, 12.6705)
 
 [node name="Salon_1" parent="Pasillo salones" unique_id=1602358983 instance=ExtResource("5_b7c5y")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 0.83025944, 0, -1, 0, -4.371139e-08, -10.969296, 0, -6.5701847)
+transform = Transform3D(-4.371139e-08, 0, 1.1829257, 0, 0.83025944, 0, -1, 0, -5.1707318e-08, -10.574441, 0, -6.5701904)
 
 [node name="Salon_2" parent="Pasillo salones" unique_id=1114200145 instance=ExtResource("5_b7c5y")]
 transform = Transform3D(-4.3711392e-08, 0, -1.1345661, 0, 0.82016987, 0, -1.0000001, 0, 4.9593456e-08, -21.585606, 0, -6.5701866)
@@ -82,26 +81,28 @@ transform = Transform3D(-4.3711392e-08, 0, -1.1345661, 0, 0.82016987, 0, -1.0000
 [node name="Salon_5" parent="Pasillo salones" unique_id=1293305105 instance=ExtResource("5_b7c5y")]
 transform = Transform3D(-4.3711392e-08, 0, -1.1345661, 0, 0.82016987, 0, -1.0000001, 0, 4.9593456e-08, -55.70486, 0, -6.5701904)
 
+[node name="Salon_6" parent="Pasillo salones" unique_id=833713811 instance=ExtResource("5_b7c5y")]
+transform = Transform3D(-4.3711392e-08, 0, -1.1345661, 0, 0.82016987, 0, -1.0000001, 0, 4.9593456e-08, -67.079765, 0, -6.570196)
+
+[node name="Salon_7" parent="Pasillo salones" unique_id=2138322395 instance=ExtResource("5_b7c5y")]
+transform = Transform3D(-4.3711392e-08, 0, -1.1345661, 0, 0.82016987, 0, -1.0000001, 0, 4.9593456e-08, -78.19113, 0, -6.570196)
+
 [node name="Piso" parent="Pasillo salones" unique_id=1679471748 instance=ExtResource("1_gtkgg")]
-transform = Transform3D(20.924631, 0, 4.440892e-16, 0, 1, 0, -5.684342e-14, 0, 0.15138654, -62.817837, 0.005078912, -2.2866802)
+transform = Transform3D(17.151367, 0, 4.440892e-16, 0, 1, 0, -5.684342e-14, 0, 0.15138654, -49.674984, 0.005078912, -2.2866783)
 
-[node name="Salon7" parent="Pasillo salones" unique_id=1993493815 instance=ExtResource("7_hr374")]
-transform = Transform3D(-0.99962294, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -94.43204, 0.2706337, -1.5258789e-05)
+[node name="Techo4" parent="Pasillo salones" unique_id=1893547828 instance=ExtResource("9_cp2g5")]
+transform = Transform3D(-4.9217807e-08, 0, -4.6934233, 0, 1.001485, 0, 1.1259722, 0, -2.0515604e-07, -29.256859, 2.6775463, -1.0340614)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pasillo salones" unique_id=1528372568]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.076252, 1.3089769, 0.755394)
+[node name="pared" type="StaticBody3D" parent="Pasillo salones" unique_id=254713882]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pasillo salones/pared" unique_id=1528372568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.333027, 1.3089769, 0.755394)
 material_override = SubResource("StandardMaterial3D_vtybb")
 mesh = SubResource("BoxMesh_jwamv")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pasillo salones" unique_id=935302511]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.16289, 1.3124084, 0.76063347)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pasillo salones/pared" unique_id=935302511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.44817, 1.3124084, 0.76063347)
 shape = SubResource("BoxShape3D_7e8l2")
-
-[node name="Techo4" parent="Pasillo salones" unique_id=1893547828 instance=ExtResource("9_cp2g5")]
-transform = Transform3D(-9.967652e-08, 0, -5.7175503, 0, 1.001485, 0, 2.280333, 0, -2.4992207e-07, -26.677662, 2.6775463, -3.7505074)
-
-[node name="Salon_6" parent="Pasillo salones" unique_id=833713811 instance=ExtResource("5_b7c5y")]
-transform = Transform3D(-4.3711392e-08, 0, -1.1345661, 0, 0.82016987, 0, -1.0000001, 0, 4.9593456e-08, -55.70486, 0, -6.5701904)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2108554057]
 

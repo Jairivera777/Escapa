@@ -1,12 +1,9 @@
 [gd_scene format=3 uid="uid://dovcfiy78aabt"]
 
 [ext_resource type="PackedScene" uid="uid://ck3po8l2xx6vr" path="res://Nodos/Piso/Pisos/piso_piso1.tscn" id="1_fcvrt"]
-[ext_resource type="PackedScene" uid="uid://c4hrm6l12obea" path="res://Escenas/puerta_salon.tscn" id="2_ab05e"]
 [ext_resource type="PackedScene" uid="uid://bkfw4on2hifrl" path="res://Nodos/Piso/Techo/techo.tscn" id="2_fxa8f"]
 [ext_resource type="PackedScene" uid="uid://bfhk6m441q5p1" path="res://Nodos/Piso/Paredes/pared3.tscn" id="5_yq1ts"]
 [ext_resource type="PackedScene" uid="uid://b21px6qlb4blu" path="res://Escenas/lampara.tscn" id="7_s2m4h"]
-
-[sub_resource type="GDScript" id="GDScript_fxa8f"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8hteg"]
 albedo_color = Color(0.6, 0.45882353, 0.25882354, 1)
@@ -346,7 +343,6 @@ roughness = 0.55
 
 [node name="Piso2" type="Node3D" unique_id=1262392557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5746533, 0)
-script = SubResource("GDScript_fxa8f")
 
 [node name="Suelos" type="Node3D" parent="." unique_id=295702854]
 
@@ -3066,9 +3062,6 @@ mesh = SubResource("BoxMesh_0onvn")
 transform = Transform3D(0.99999994, 0, 0, 0, 1.2984371, 0, 0, 0, 0.99999994, -10.984251, 4.4373646, 4.487438)
 material_override = SubResource("StandardMaterial3D_ab05e")
 mesh = SubResource("BoxMesh_lw2av")
-
-[node name="Puerta6" parent="Seccion por mover" unique_id=902891175 instance=ExtResource("2_ab05e")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.529747, 1.4399582, 3.5302777)
 
 [node name="Pared3" type="MeshInstance3D" parent="Seccion por mover" unique_id=763512430]
 transform = Transform3D(-0.00015913509, 0, 0.99999994, 0, 1.2984371, 0, -0.99999994, 0, -0.00015913509, -11.387707, 4.4373646, 18.053646)
