@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://rgbwcsad27rb"]
+
+[ext_resource type="Script" uid="uid://d0k8phudw8w4w" path="res://techo_con_luces_rejilla.gd" id="1_nvrtc"]
+
+[node name="TechoConLucesRejilla" type="Node3D" unique_id=1396999542]
+script = ExtResource("1_nvrtc")
