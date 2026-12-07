@@ -28,10 +28,10 @@ size = Vector3(0.6912842, 2.5342407, 0.7363281)
 albedo_color = Color(0.6, 0.45882353, 0.25882354, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_jwamv"]
-size = Vector3(94.40569, 2.4353027, 0.2421875)
+size = Vector3(95.00668, 2.4353027, 0.2421875)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7e8l2"]
-size = Vector3(94.51198, 2.5194702, 0.38671875)
+size = Vector3(95.02247, 2.5194702, 0.38671875)
 
 [node name="Piso 1" type="Node3D" unique_id=996878730]
 
@@ -39,10 +39,10 @@ size = Vector3(94.51198, 2.5194702, 0.38671875)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43621194, 0, -3.1673012)
 
 [node name="Pasillo Central2" parent="." unique_id=447548017 instance=ExtResource("3_h4n7x")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3988066, 0, 22.1346)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3988066, 0, 21.652231)
 
 [node name="Pasillo izq2" parent="." unique_id=1582321188 instance=ExtResource("3_hr374")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008112907, -0.016319275, 29.895868)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008112907, -0.016319275, 29.37449)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1583421042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.403948, -0.004760742, 8.874525)
@@ -73,13 +73,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2706337, 0)
 transform = Transform3D(-9.952873e-08, 0, -5.7090726, 0, 1, 0, 2.2769518, 0, -2.4955148e-07, -26.677662, 2.6775463, -7.908989)
 
 [node name="Salon2" parent="Pasillo salones" unique_id=88823786 instance=ExtResource("7_hr374")]
-transform = Transform3D(-0.99962294, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -31.868057, 0.2706337, -9.536743e-06)
+transform = Transform3D(-1.0333432, 0, 0, 0, 1, 0, 3.5527137e-15, 0, 0.99999994, -32.225266, 0.2706337, -9.536743e-06)
 
 [node name="Piso" parent="Pasillo salones" unique_id=1679471748 instance=ExtResource("1_gtkgg")]
 transform = Transform3D(20.924631, 0, 4.440892e-16, 0, 1, 0, -5.684342e-14, 0, 0.15138654, -62.817837, 0.005078912, -2.2866802)
 
 [node name="Salon3" parent="Pasillo salones" unique_id=385396458 instance=ExtResource("7_hr374")]
-transform = Transform3D(-0.99962294, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -44.40166, 0.2706337, -9.536743e-06)
+transform = Transform3D(-0.99962294, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -44.520454, 0.2706337, -9.536743e-06)
 
 [node name="Salon4" parent="Pasillo salones" unique_id=178397409 instance=ExtResource("7_hr374")]
 transform = Transform3D(-0.99962294, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -56.956043, 0.2706337, -1.1444092e-05)
@@ -94,12 +94,12 @@ transform = Transform3D(-0.99962294, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -82.06411,
 transform = Transform3D(-0.99962294, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -94.43204, 0.2706337, -1.5258789e-05)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pasillo salones" unique_id=1528372568]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.376743, 1.3089769, 0.7553978)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.076252, 1.3089769, 0.755394)
 material_override = SubResource("StandardMaterial3D_vtybb")
 mesh = SubResource("BoxMesh_jwamv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pasillo salones" unique_id=935302511]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.418133, 1.3124084, 0.7606373)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.16289, 1.3124084, 0.76063347)
 shape = SubResource("BoxShape3D_7e8l2")
 
 [node name="Techo4" parent="Pasillo salones" unique_id=1893547828 instance=ExtResource("9_cp2g5")]

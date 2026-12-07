@@ -113,5 +113,14 @@ func tieneLlaveCorrecta(item) -> bool:
 	if item == null:
 		return false
 	return item["nombre"] == idLlave
+func abrir_por_perseguidor() -> void:
+	# Si la puerta requiere llave y sigue bloqueada, el enemigo no la abre (opcional)
+	if estaBloqueada:
+		return
 	
+	# Si ya está abierta o abriéndose, no hace nada
+	if estaAbierta:
+		return
 	
+	# Llama a tu función normal de abrir puerta (la que reproduce la animación y cambia esta_abierta = true)
+	ejecutarAccion(abrir, sonido_abrir, 0)

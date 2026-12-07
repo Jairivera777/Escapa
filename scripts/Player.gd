@@ -15,13 +15,20 @@ var rotacionVertical : float = 0
 @export_category("Inventario")
 @export var tamano : int = 9
 var inventario : Array = [null, null, null, null, null, null, null, null, null]
-
+@export_category("Vida")
+@export var vida_maxima : int = 100
+@onready var barra_vida = $CanvasLayer/HUD/ContenedorVida/BarraVida
+var vida_actual : int = 100
 @onready var player_mesh : Node3D = $Mesh
 @onready var camera = $Camera3D
 @onready var anim_player = $AnimationPlayer 
 @onready var rayCast = $Camera3D/RayCast3D
 @onready var hotbar =$CanvasLayer/hotBar
-
+@onready var pantalla_game_over: ColorRect = $CanvasLayer/PantallaGameOver
+@onready var btn_reintentar: Button = $CanvasLayer/PantallaGameOver/VBoxContainer/BtnReintentar
+@onready var btn_menu: Button = $CanvasLayer/PantallaGameOver/VBoxContainer/BtnMenu
+@onready var sonido_muerte: AudioStreamPlayer = $SonidoMuerte
+var esta_muerto: bool = false
 @onready var luzLinterna = $Camera3D/SpotLight3D
 var tieneLinterna : bool = false
 var linternaEncendida : bool = false
@@ -36,6 +43,16 @@ func _ready() -> void:
 	if hotbar == null:
 		hotbar = find_child("hotBar", true, false)
 	print("Hotbar encontrada en player: ", hotbar)
+	vida_actual = vida_maxima
+	if barra_vida:
+		barra_vida.max_value = vida_maxima
+		barra_vida.value = vida_actual
+	if pantalla_game_over:
+		pantalla_game_over.visible = false
+	if btn_reintentar:
+		btn_reintentar.pressed.connect(_al_presionar_reintentar)
+	if btn_menu:
+		btn_menu.pressed.connect(_al_presionar_menu)
 func agregarInventario(nombreItem : String, imagen : Texture2D) -> bool:
 	for i in range (inventario.size()):
 		if inventario[i] == null:
@@ -46,6 +63,7 @@ func agregarInventario(nombreItem : String, imagen : Texture2D) -> bool:
 			return true
 	return false
 func _unhandled_input(event):
+	if esta_muerto: return
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * sensibilidad)
 		rotacionVertical -= event.relative.y * sensibilidad
@@ -54,6 +72,7 @@ func _unhandled_input(event):
 		camera.rotation.z = 0
 
 func _physics_process(delta : float):
+	if esta_muerto: return
 	var input_dir : Vector3 = Vector3.ZERO
 	input_dir.x = Input.get_action_strength("derecha") - Input.get_action_strength("izquierda")
 	input_dir.z = Input.get_action_strength("abajo") - Input.get_action_strength("arriba")
@@ -145,3 +164,59 @@ func animate():
 func mostrarAviso(texto: String) -> void:
 	if hotbar:
 		hotbar.mostrarMensaje(texto)
+func recibir_dano(cantidad: int, atacante: Node3D = null) -> void:
+	if esta_muerto:
+		return
+	
+	vida_actual = clamp(vida_actual - cantidad, 0, vida_maxima)
+	if barra_vida:
+		barra_vida.value = vida_actual
+	
+	if vida_actual <= 0:
+		_iniciar_secuencia_muerte(atacante)
+func curar(cantidad: int) -> void:
+	# Evita valores negativos accidentales y limita la vida al máximo permitido
+	if cantidad <= 0:
+		return
+	
+	vida_actual = clamp(vida_actual + cantidad, 0, vida_maxima)
+	
+	# Actualiza visualmente la ProgressBar en pantalla
+	if barra_vida:
+		barra_vida.value = vida_actual
+func aumentar_vida_maxima(extra: int) -> void:
+	vida_maxima += extra
+	vida_actual = clamp(vida_actual + extra, 0, vida_maxima)
+	if barra_vida:
+		barra_vida.max_value = vida_maxima
+		barra_vida.value = vida_actual
+func _iniciar_secuencia_muerte(atacante: Node3D) -> void:
+	esta_muerto = true
+	velocity = Vector3.ZERO
+	if sonido_muerte:
+		sonido_muerte.play()
+	# 1. Gira la cámara hacia la cara del perseguidor y simula caer al suelo
+	if atacante and is_instance_valid(atacante):
+		var punto_cara: Vector3 = atacante.global_position + Vector3(0, 1.5, 0)
+		var tween := create_tween().set_parallel(true)
+		# Apunta la cámara hacia el enemigo en 0.25 segundos
+		var transform_objetivo : Transform3D = camera.global_transform.looking_at(punto_cara, Vector3.UP)
+		tween.tween_property(camera, "global_transform", transform_objetivo, 0.25)
+		# Baja la altura de la cámara (como cayendo de rodillas) e inclínala
+		tween.tween_property(camera, "position:y", 0.4, 0.6).set_delay(0.2)
+		tween.tween_property(camera, "rotation_degrees:z", 25.0, 0.6).set_delay(0.2)
+	
+	# 2. Espera 1.2 segundos para que el jugador vea el susto y la caída
+	await get_tree().create_timer(1.2).timeout
+	
+	# 3. Libera el cursor del mouse y muestra la pantalla de Game Over
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	if pantalla_game_over:
+		pantalla_game_over.visible = true
+func _al_presionar_reintentar() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	get_tree().reload_current_scene()
+func _al_presionar_menu() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	# Cambia esta ruta por la ruta exacta de tu escena de menú principal:
+	get_tree().change_scene_to_file("res://Escenas/Menu_Inicio.tscn")
