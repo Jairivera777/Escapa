@@ -153,7 +153,7 @@ emission = Color(0.92, 0.96, 1, 1)
 emission_energy_multiplier = 3.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_o6oo4"]
-size = Vector3(2.3947587, 4.478833, 0.122039795)
+size = Vector3(2.3947587, 3.9377837, 0.122039795)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5n52"]
 albedo_color = Color(0.55, 0.42, 0.26, 1)
