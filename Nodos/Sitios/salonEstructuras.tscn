@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://deewhw1issq8h"]
+
+[ext_resource type="PackedScene" uid="uid://cwvbbv36np8ax" path="res://Nodos/Objetos/mesa.tscn" id="1_5lojv"]
+[ext_resource type="PackedScene" uid="uid://bkfw4on2hifrl" path="res://Nodos/Piso/Techo/techo.tscn" id="2_8m4xb"]
+[ext_resource type="PackedScene" uid="uid://ln8v0aynpjwb" path="res://Nodos/Objetos/tablero.tscn" id="3_8m4xb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7e8l2"]
+albedo_color = Color(0.5251013, 0.5251013, 0.5251013, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jo26l"]
+size = Vector3(5.048279, 0.21969604, 10.611389)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7e8l2"]
+size = Vector3(5.0497437, 0.6245117, 10.549927)
+
+[node name="Salon" type="Node3D" unique_id=1622605383]
+
+[node name="mesa3" parent="." unique_id=720883750 instance=ExtResource("1_5lojv")]
+transform = Transform3D(-2.9169568e-08, 0, 0.85304403, 0, 1, 0, -0.6673219, 0, -3.7287737e-08, 2.171215, 0.32343525, 6.630388)
+
+[node name="Techo2" parent="." unique_id=770946294 instance=ExtResource("2_8m4xb")]
+transform = Transform3D(0.20927839, 0, 0, 0, -4.371139e-08, 0.16378665, 0, -1, -7.159342e-09, 1.0885916, 0.4585029, 7.094363)
+
+[node name="Techo7" parent="." unique_id=338317948 instance=ExtResource("2_8m4xb")]
+transform = Transform3D(-2.2229116e-08, -1, -7.159342e-09, 0, -4.371139e-08, 0.16378665, -0.50854284, 4.371139e-08, 3.1294477e-16, 1.643681, 0.4585029, 8.1534395)
+
+[node name="Techo3" parent="." unique_id=1172360922 instance=ExtResource("2_8m4xb")]
+transform = Transform3D(1.1413146, 0, 0, 0, -4.371139e-08, 0.15858993, 0, -1, -6.9321864e-09, 3.1056604, 0.5400435, 9.443128)
+
+[node name="Techo8" parent="." unique_id=95987832 instance=ExtResource("2_8m4xb")]
+transform = Transform3D(-9.955621e-08, -0.99999994, -2.4994216e-09, 0, -4.3711385e-08, 0.0571801, -2.2775803, 4.3711385e-08, 1.0925318e-16, 5.6274767, 0.13014138, 4.099441)
+
+[node name="Techo9" parent="." unique_id=1927560904 instance=ExtResource("2_8m4xb")]
+transform = Transform3D(-7.0727496e-10, -0.9999999, -5.5306866e-09, 0, -4.371138e-08, 0.12652735, -0.016180562, 4.371138e-08, 2.4175398e-16, 5.6274767, 0.9585756, 3.8336577)
+
+[node name="Techo10" parent="." unique_id=1121906696 instance=ExtResource("2_8m4xb")]
+transform = Transform3D(-9.955621e-08, -0.99999994, -1.564265e-09, 0, -4.3711385e-08, 0.03578621, -2.2775803, 4.3711385e-08, 6.837619e-17, 5.6274767, 2.13633, 4.099441)
+
+[node name="Techo11" parent="." unique_id=580813804 instance=ExtResource("2_8m4xb")]
+transform = Transform3D(-7.0727496e-10, -0.9999999, -5.5306866e-09, 0, -4.371138e-08, 0.12652735, -0.016180562, 4.371138e-08, 2.4175398e-16, 5.6274767, 0.9585756, 6.5981784)
+
+[node name="Techo12" parent="." unique_id=830133500 instance=ExtResource("2_8m4xb")]
+transform = Transform3D(-7.0727496e-10, -0.9999999, -5.5306866e-09, 0, -4.371138e-08, 0.12652735, -0.016180562, 4.371138e-08, 2.4175398e-16, 5.6274767, 0.9585756, 1.2255673)
+
+[node name="Techo4" parent="." unique_id=1302457247 instance=ExtResource("2_8m4xb")]
+transform = Transform3D(1.1413146, 0, 0, 0, -4.371139e-08, 0.16378665, 0, -1, -7.159342e-09, 3.1056604, 0.6337656, 1.2387466)
+
+[node name="mesa" parent="." unique_id=2028028789 instance=ExtResource("1_5lojv")]
+transform = Transform3D(-2.9155496e-08, 0, 0.853, 0, 1, 0, -0.667, 0, -3.7285815e-08, 2.1343277, 0.32343525, 5.4941244)
+
+[node name="mesa2" parent="." unique_id=2059674054 instance=ExtResource("1_5lojv")]
+transform = Transform3D(-2.9155496e-08, 0, 0.853, 0, 1, 0, -0.667, 0, -3.7285815e-08, 2.1169198, 0.32343525, 4.438325)
+
+[node name="mesa4" parent="." unique_id=820391836 instance=ExtResource("1_5lojv")]
+transform = Transform3D(-2.9169568e-08, 0, 0.85304403, 0, 1, 0, -0.6673219, 0, -3.7287737e-08, 4.7334285, 0.32343525, 6.630388)
+
+[node name="mesa5" parent="." unique_id=462106912 instance=ExtResource("1_5lojv")]
+transform = Transform3D(-2.9169568e-08, 0, 0.85304403, 0, 1, 0, -0.6673219, 0, -3.7287737e-08, 4.7334285, 0.32343525, 5.54733)
+
+[node name="mesa6" parent="." unique_id=1840427040 instance=ExtResource("1_5lojv")]
+transform = Transform3D(-2.9169568e-08, 0, 0.85304403, 0, 1, 0, -0.6673219, 0, -3.7287737e-08, 4.7334285, 0.32343525, 4.503029)
+
+[node name="mesa7" parent="." unique_id=1988299669 instance=ExtResource("1_5lojv")]
+transform = Transform3D(-2.9169568e-08, 0, 0.85304403, 0, 1, 0, -0.6673219, 0, -3.7287737e-08, 4.7334285, 0.32343525, 3.2517757)
+
+[node name="mesa8" parent="." unique_id=1520536790 instance=ExtResource("1_5lojv")]
+transform = Transform3D(-2.9169568e-08, 0, 0.85304403, 0, 1, 0, -0.6673219, 0, -3.7287737e-08, 4.7334285, 0.32343525, 6.630388)
+
+[node name="Node3D" parent="." unique_id=1098275867 instance=ExtResource("3_8m4xb")]
+transform = Transform3D(-4.8082526e-08, 0, 1.1, 0, 1.1, 0, -1.1, 0, -4.8082526e-08, 3.715659, 1.3309629, 10.8275795)
+
+[node name="piso" type="StaticBody3D" parent="." unique_id=263979650]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="piso" unique_id=538624787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0409715, 0.0042877197, 4.0524254)
+material_override = SubResource("StandardMaterial3D_7e8l2")
+mesh = SubResource("BoxMesh_jo26l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="piso" unique_id=471008781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0392182, -0.18774414, 4.073239)
+shape = SubResource("BoxShape3D_7e8l2")

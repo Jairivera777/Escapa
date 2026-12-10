@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cwvbbv36np8ax"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jwamv"]
+albedo_color = Color(0.7176471, 0.7176471, 0.7176471, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jo26l"]
+size = Vector3(0.056289673, 0.71069336, 0.06848526)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vtybb"]
+albedo_color = Color(0.7176471, 0.7176471, 0.7176471, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7e8l2"]
+size = Vector3(0.7680664, 0.03100586, 1.9882813)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0t1wv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jo26l"]
+size = Vector3(0.79345703, 0.8467407, 1.9914551)
+
+[node name="mesa" type="StaticBody3D" unique_id=720883750]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=244597449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23032379, 0.1711095, 0.36306953)
+material_override = SubResource("StandardMaterial3D_jwamv")
+mesh = SubResource("BoxMesh_jo26l")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1268871411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.124548376, 0.5204858, -0.5818055)
+material_override = SubResource("StandardMaterial3D_vtybb")
+mesh = SubResource("BoxMesh_7e8l2")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=2088244964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47036058, 0.14465332, 0.36306953)
+material_override = SubResource("StandardMaterial3D_jwamv")
+mesh = SubResource("BoxMesh_jo26l")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=2140820348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23032379, 0.14948672, -1.535111)
+material_override = SubResource("StandardMaterial3D_jwamv")
+mesh = SubResource("BoxMesh_jo26l")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=909258602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4724933, 0.15337932, -1.535111)
+material_override = SubResource("StandardMaterial3D_jwamv")
+mesh = SubResource("BoxMesh_jo26l")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=849284633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.124548376, 0.5741398, -0.5818055)
+material_override = SubResource("StandardMaterial3D_0t1wv")
+mesh = SubResource("BoxMesh_7e8l2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=930153203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.103271484, 0.19198608, -0.60827637)
+shape = SubResource("BoxShape3D_jo26l")

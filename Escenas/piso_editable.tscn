@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c0behdivxwk7y"]
+
+[ext_resource type="Script" uid="uid://csphfx0q80njk" path="res://scripts/piso_editable.gd" id="1_2vlb6"]
+
+[node name="PisoEditable" type="CSGBox3D" unique_id=23388719]
+script = ExtResource("1_2vlb6")

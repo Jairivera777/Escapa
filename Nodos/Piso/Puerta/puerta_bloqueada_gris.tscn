@@ -23,11 +23,10 @@ radius = 0.11425781
 height = 0.22851563
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a5hja"]
-size = Vector3(0.28146362, 1.5790405, 1)
+size = Vector3(0.24424744, 1.5790405, 1)
 
 [sub_resource type="Animation" id="Animation_na4wp"]
 resource_name = "Abrir"
-length = 2.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -38,7 +37,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -1.5707964, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, -2.5307274, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -50,7 +49,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.367935, 0, -0.37619382)]
+"values": [Vector3(0, 0, 0), Vector3(-0.44684067, 0, -0.89412487)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -62,7 +61,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.003326416, -0.019134521, 0), Vector3(-0.33838266, 0.00091171265, -0.37748265)]
+"values": [Vector3(-0.003326416, -0.019134521, 0), Vector3(-0.47576478, -0.019134521, -0.92495334)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -74,7 +73,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -1.5707964, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, -2.5307274, 0)]
 }
 tracks/4/type = "audio"
 tracks/4/imported = false
@@ -142,6 +141,54 @@ tracks/3/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = false
+tracks/4/path = NodePath("MeshInstance3D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.43927434, 0, -0.45039383)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = false
+tracks/5/path = NodePath("CollisionShape3D:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.48603377, 0.00091171265, -0.4510194)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = false
+tracks/6/path = NodePath("MeshInstance3D:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = false
+tracks/7/path = NodePath("CollisionShape3D:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -2.5307274, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_uvmhh"]
 resource_name = "abrirlento"
@@ -156,7 +203,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -1.5707964, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, -2.5307274, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -168,7 +215,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.367935, 0, -0.37619382)]
+"values": [Vector3(0, 0, 0), Vector3(-0.43927434, 0, -0.8781233)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -180,7 +227,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.003326416, -0.019134521, 0), Vector3(-0.33838266, 0.00091171265, -0.37748265)]
+"values": [Vector3(-0.003326416, -0.019134521, 0), Vector3(-0.48603377, 0.00091171265, -0.87505794)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -192,7 +239,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -1.5707964, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, -2.5307274, 0)]
 }
 tracks/4/type = "audio"
 tracks/4/imported = false
@@ -245,7 +292,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.367935, 0, -0.37619382), Vector3(0, 0, 0)]
+"values": [Vector3(-0.367935, 0, -0.8716421), Vector3(0, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -257,7 +304,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, -1.5707964, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, -2.5307274, 0), Vector3(0, 0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -269,7 +316,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.368, -0.019, -0.376), Vector3(0, 0, 0)]
+"values": [Vector3(-0.368, -0.019, -0.9189388), Vector3(0, 0, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -281,7 +328,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, -1.5707964, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, -2.5307274, 0), Vector3(0, 0, 0)]
 }
 tracks/4/type = "audio"
 tracks/4/imported = false
@@ -312,7 +359,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.367935, 0, -0.37619382), Vector3(0, 0, 0)]
+"values": [Vector3(-0.367935, 0, -0.8996465), Vector3(0, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -324,7 +371,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, -1.5707964, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, -2.5307274, 0), Vector3(0, 0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -336,7 +383,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.368, -0.019, -0.376), Vector3(0, 0, 0)]
+"values": [Vector3(-0.368, -0.019, -0.9406189), Vector3(0, 0, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -348,7 +395,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, -1.5707964, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, -2.5307274, 0), Vector3(0, 0, 0)]
 }
 tracks/4/type = "audio"
 tracks/4/imported = false
@@ -444,6 +491,15 @@ _data = {
 &"desbloquear": SubResource("Animation_pfv5u")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b6jxn"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rx3xl"]
+size = Vector3(0.16931152, 1.5678711, 0.08691406)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a5hja"]
+size = Vector3(0.16931152, 1.2417603, 0.08691406)
+
 [node name="PuertaBloqueadaGris" type="StaticBody3D" unique_id=1690585863 groups=["puertas"]]
 script = ExtResource("1_idpr7")
 estaBloqueada = true
@@ -473,3 +529,20 @@ transform = Transform3D(-0.013808809, 0, 0.99990463, 0, 1, 0, -0.99990463, 0, -0
 [node name="llave" parent="." unique_id=1491281064 instance=ExtResource("7_rx3xl")]
 transform = Transform3D(0.058972962, 0, 0, 0, -2.57779e-09, 0.05897296, 0, -0.05897296, -2.57779e-09, 0.44222265, 0.21390843, -0.04935892)
 visible = false
+
+[node name="Marco" type="Node3D" parent="." unique_id=921919521]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Marco" unique_id=1033234597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0016479492, -0.009521484, 0.5759394)
+material_override = SubResource("StandardMaterial3D_b6jxn")
+mesh = SubResource("BoxMesh_rx3xl")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Marco" unique_id=887918534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0016479492, -0.009521484, -0.5786437)
+material_override = SubResource("StandardMaterial3D_b6jxn")
+mesh = SubResource("BoxMesh_rx3xl")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Marco" unique_id=732179917]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0016479492, 0.8182152, -0.0049054027)
+material_override = SubResource("StandardMaterial3D_b6jxn")
+mesh = SubResource("BoxMesh_a5hja")
