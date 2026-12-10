@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ch8v7prq06xij"
-path="res://.godot/imported/llave.blend-58832a639ef7d957c3f7c9d8e587309f.scn"
+uid="uid://bmgk6aopnurya"
+path="res://.godot/imported/candado_verde.blend-9784bd4849dbc04f3b576f7406e020c2.scn"
 
 [deps]
 
-source_file="res://Assets/Models/Objects/llave.blend"
-dest_files=["res://.godot/imported/llave.blend-58832a639ef7d957c3f7c9d8e587309f.scn"]
+source_file="res://Assets/Models/Objects/candados/candado_verde.blend"
+dest_files=["res://.godot/imported/candado_verde.blend-9784bd4849dbc04f3b576f7406e020c2.scn"]
 
 [params]
 

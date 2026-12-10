@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://jlpdt8j3vury"]
+
+[ext_resource type="Script" uid="uid://cc5vjuk4q4d5k" path="res://scripts/llave.gd" id="1_u1skd"]
+[ext_resource type="Texture2D" uid="uid://qj8k1h184qdg" path="res://Assets/Imagenes/llaveRoja.png" id="2_u1skd"]
+[ext_resource type="PackedScene" uid="uid://bt42ufoj1eltl" path="res://Assets/Models/Objects/llaves/llave_roja.blend" id="3_4f2wh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jo26l"]
+size = Vector3(0.27172852, 0.04114628, 0.106609344)
+
+[node name="llave_roja" type="StaticBody3D" unique_id=910824119 groups=["Items"]]
+script = ExtResource("1_u1skd")
+nombre = "Llave roja"
+imagen = ExtResource("2_u1skd")
+
+[node name="llave_azul" parent="." unique_id=1640899190 instance=ExtResource("3_4f2wh")]
+transform = Transform3D(0.058972962, 0, 0, 0, 0.058972962, 0, 0, 0, 0.058972962, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2119595343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.037963867, 0.000890255, 0.00045967102)
+shape = SubResource("BoxShape3D_jo26l")

@@ -73,7 +73,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1217875, 0.9176821, 10.3916
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2361097, 0.9525952, -3.5113342)
 
 [node name="Techo" parent="." unique_id=1934693407 instance=ExtResource("9_u31sw")]
-transform = Transform3D(1.1919415, 0, 0, 0, 1, 0, 0, 0, 1.4082879, -0.624815, 2.6662526, 1.5453663)
+transform = Transform3D(1.1919415, 0, 0, 0, 4.0115633, 0, 0, 0, 1.4082879, -0.624815, 3.0000043, 1.5453663)
 
 [node name="Piso2" parent="." unique_id=2060201908 instance=ExtResource("10_itsu8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 3.1560326, -4.172921, 0.006, 8.405569)

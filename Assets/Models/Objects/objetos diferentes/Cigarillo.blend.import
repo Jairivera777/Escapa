@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dv0hpg3fjodxw"
-path="res://.godot/imported/candado_gris.blend-62ad4209824e09c5db79aa6ee8798ce9.scn"
+uid="uid://cwk34yqbx8slm"
+path="res://.godot/imported/Cigarillo.blend-4d52e7821d88388f8e182b5ea29bb614.scn"
 
 [deps]
 
-source_file="res://Assets/Models/Objects/candado_gris.blend"
-dest_files=["res://.godot/imported/candado_gris.blend-62ad4209824e09c5db79aa6ee8798ce9.scn"]
+source_file="res://Assets/Models/Objects/objetos diferentes/Cigarillo.blend"
+dest_files=["res://.godot/imported/Cigarillo.blend-4d52e7821d88388f8e182b5ea29bb614.scn"]
 
 [params]
 

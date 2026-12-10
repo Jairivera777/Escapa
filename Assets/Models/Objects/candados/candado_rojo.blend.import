@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://rdcvar6c0xwk"
-path="res://.godot/imported/cerveza.blend-709598ac0c2de4761193752e0b6f3950.scn"
+uid="uid://64s62afgs0tg"
+path="res://.godot/imported/candado_rojo.blend-5850e446b947d62e09e3a64ccac7d106.scn"
 
 [deps]
 
-source_file="res://Assets/Models/Objects/cerveza.blend"
-dest_files=["res://.godot/imported/cerveza.blend-709598ac0c2de4761193752e0b6f3950.scn"]
+source_file="res://Assets/Models/Objects/candados/candado_rojo.blend"
+dest_files=["res://.godot/imported/candado_rojo.blend-5850e446b947d62e09e3a64ccac7d106.scn"]
 
 [params]
 
