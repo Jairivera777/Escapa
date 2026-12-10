@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dvu0c6jcviqv8"
-path="res://.godot/imported/llave_dorada.blend-7ad6f5b4a57cad8810560ccf3a95cf09.scn"
+uid="uid://bmgk6aopnurya"
+path="res://.godot/imported/candado_verde.blend-9784bd4849dbc04f3b576f7406e020c2.scn"
 
 [deps]
 
-source_file="res://Assets/Models/Objects/llave_dorada.blend"
-dest_files=["res://.godot/imported/llave_dorada.blend-7ad6f5b4a57cad8810560ccf3a95cf09.scn"]
+source_file="res://Assets/Models/Objects/candados/candado_verde.blend"
+dest_files=["res://.godot/imported/candado_verde.blend-9784bd4849dbc04f3b576f7406e020c2.scn"]
 
 [params]
 

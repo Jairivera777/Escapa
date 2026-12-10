@@ -8338,7 +8338,7 @@ size = Vector3(0.13269043, 0.75057983, 2.9158788)
 size = Vector3(0.13269043, 2.4603882, 4.899843)
 
 [sub_resource type="BoxMesh" id="BoxMesh_jx1tt"]
-size = Vector3(1.0425854, 2.513565, 0.16833496)
+size = Vector3(1.0425854, 3.1127663, 1.9816284)
 
 [sub_resource type="BoxMesh" id="BoxMesh_5vufq"]
 size = Vector3(16.723904, 0.25038394, 0.122039795)
@@ -8795,7 +8795,7 @@ size = Vector3(3.3167992, 2.5187378, 0.45825195)
 size = Vector3(6.333763, 2.4901352, 0.26611328)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cowun"]
-size = Vector3(2.3207664, 2.5187378, 0.19335938)
+size = Vector3(1.3610668, 3.268158, 0.19335938)
 
 [sub_resource type="BoxMesh" id="BoxMesh_dyfsf"]
 size = Vector3(0.13269043, 2.489071, 0.7544956)
@@ -55240,7 +55240,7 @@ material_override = SubResource("StandardMaterial3D_c50f1")
 mesh = SubResource("BoxMesh_05ojq")
 
 [node name="Pared14" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=426056708]
-transform = Transform3D(0.99999994, 0, 0, 0, 1.2984371, 0, 0, 0, 0.99999994, 2.5279715, 5.10097, 42.993435)
+transform = Transform3D(0.99999994, 0, 0, 0, 1.2984371, 0, 0, 0, 0.99999994, 2.5279715, 5.3653836, 42.08679)
 material_override = SubResource("StandardMaterial3D_ab05e")
 mesh = SubResource("BoxMesh_jx1tt")
 
@@ -56396,7 +56396,7 @@ material_override = SubResource("StandardMaterial3D_ab05e")
 mesh = SubResource("BoxMesh_hrllv")
 
 [node name="Pared14" type="MeshInstance3D" parent="NavigationRegion3D/Piso 1/Pasillo Central2/Piso3/Paredes" unique_id=706115395]
-transform = Transform3D(0.99999994, 0, 0, 0, 1.2984371, 0, 0, 0, 0.99999994, 14.626972, 3.0717332, 9.00098)
+transform = Transform3D(0.99999994, 0, 0, 0, 1.2984371, 0, 0, 0, 0.99999994, 14.626972, 3.1963322, 9.00098)
 material_override = SubResource("StandardMaterial3D_ab05e")
 mesh = SubResource("BoxMesh_jx1tt")
 
@@ -62016,7 +62016,7 @@ transform = Transform3D(0.97118485, 0, 0, 0, 1, 0, 0, 0, 1.4092646, -3.3808522, 
 transform = Transform3D(0.97118485, 0, 0, 0, 1, 0, 0, 0, 1.4092646, -3.3808522, 0.9280013, 15.049616)
 
 [node name="Techo3" parent="NavigationRegion3D/Piso 1/Pasillo izq2" unique_id=1554299671 instance=ExtResource("4_f8qa0")]
-transform = Transform3D(0.4993398, 0, 0, 0, 2.9010098, 0, 0, 0, 1.0029005, 0.7806346, 2.8878682, -3.356617)
+transform = Transform3D(0.5711, 0, 0, 0, 2.9010098, 0, 0, 0, 1.0029005, 0.7806346, 2.8878682, -3.356617)
 
 [node name="Piso2" parent="NavigationRegion3D/Piso 1/Pasillo izq2" unique_id=234382763 instance=ExtResource("3_qdmpr")]
 transform = Transform3D(0.6508778, 0, 0, 0, 1, 0, 0, 0, 0.14620669, 2.9667654, 0.005078912, -4.1880198)
@@ -62057,7 +62057,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.51
 shape = SubResource("BoxShape3D_phdrx")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="NavigationRegion3D/Piso 1/Pasillo izq2/paredsalon" unique_id=1370594182]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6235726, 1.339325, 9.484099)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14372277, 1.714035, 9.484098)
 shape = SubResource("BoxShape3D_cowun")
 
 [node name="MeshInstance3D8" type="MeshInstance3D" parent="NavigationRegion3D/Piso 1/Pasillo izq2/paredsalon" unique_id=1739742350]

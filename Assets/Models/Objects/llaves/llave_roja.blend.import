@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://crnl1ie6bkcr0"
-path="res://.godot/imported/Linterna.blend-95c7d5743ee5f64bd5c310be96e550eb.scn"
+uid="uid://bt42ufoj1eltl"
+path="res://.godot/imported/llave_roja.blend-f1b02d4c70f15d3bb678f990e35a51b0.scn"
 
 [deps]
 
-source_file="res://Assets/Models/Objects/Linterna.blend"
-dest_files=["res://.godot/imported/Linterna.blend-95c7d5743ee5f64bd5c310be96e550eb.scn"]
+source_file="res://Assets/Models/Objects/llaves/llave_roja.blend"
+dest_files=["res://.godot/imported/llave_roja.blend-f1b02d4c70f15d3bb678f990e35a51b0.scn"]
 
 [params]
 

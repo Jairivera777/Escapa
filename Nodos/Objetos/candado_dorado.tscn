@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://hh0boa2g116x"]
+
+[ext_resource type="PackedScene" uid="uid://xkjv0t3pn8yb" path="res://Assets/Models/Objects/candados/candado_dorado.blend" id="1_f5ops"]
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=2093430986]
+
+[node name="candado_gris" parent="." unique_id=1744773528 instance=ExtResource("1_f5ops")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
